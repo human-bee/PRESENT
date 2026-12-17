@@ -1,0 +1,64 @@
+.sheet-clip {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fffcf5;
+  overflow: auto;
+  gap: 12px;
+  padding: 17px 22px;
+  box-sizing: border-box;
+  container-type: inline-size;
+  color: #1c302d;
+  font:
+    500 17px / 1.27 "DM Sans",
+    sans-serif;
+}
+.sheet-clip[data-kind="news"] {
+  background: #f0f5fb;
+}
+.sheet-clip > div,
+.sheet-clip footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sheet-clip > div {
+  font-size: 14px;
+  color: #6a5943;
+}
+.sheet-clip h2 {
+  margin: 0;
+  font: 500 clamp(18px, 5.4cqw, 26px) / 1.15 Georgia, serif;
+  letter-spacing: -0.025em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sheet-clip img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 92px;
+  background: white;
+  border: 1px solid #172f2520;
+}
+.sheet-clip q {
+  padding-left: 0.6em;
+  border-left: 4px solid #c6d972;
+  font: italic 500 18px / 1.26 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.sheet-clip footer {
+  margin-top: auto;
+}
+.sheet-clip footer small {
+  color: #647169;
+}
+.sheet-clip a {
+  color: #20584b;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}

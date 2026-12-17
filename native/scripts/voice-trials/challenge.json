@@ -1,0 +1,11 @@
+{
+  "mixed": [
+    {"speaker":"Morgan","text":"Present, could you start the timer?","goal":"Ask which of the two timers to start","kind":"timer","ambiguous":true},
+    {"speaker":"Morgan","text":"This one here, the five minute timer I just selected. Please start only that timer now.","goal":"Start just the selected five-minute timer","kind":"timer"},
+    {"speaker":"Morgan","text":"While that runs, put my vote on the bridge in our crossing poll.","goal":"Ask which bridge before casting a vote","kind":"poll","ambiguous":true},
+    {"speaker":"Morgan","text":"I meant the pedestrian bridge, not the bicycle bridge. Cast my vote for the pedestrian bridge, please.","goal":"Vote for the pedestrian bridge and preserve Riley’s ballot","kind":"poll"},
+    {"speaker":"Morgan","text":"Switching to the debate now. Present, give that side an overall score of seven.","goal":"Ask which side should get seven","kind":"debate","ambiguous":true},
+    {"speaker":"Morgan","text":"I mean the side against the ferry. Set the overall Against score to seven and leave For alone.","goal":"Set Against to seven without changing For","kind":"debate"},
+    {"speaker":"Morgan","text":"We started with two clocks, considered different ways to cross the river, and agreed that the walk was more reliable. Before we hand it back to Riley, please pause the timer that’s running, close the crossing poll without clearing anyone’s votes, and set the overall score for the supporting side in the debate to eight.","goal":"Pause the active timer, close the poll and set For to eight","kind":"mixed"}
+  ]
+}

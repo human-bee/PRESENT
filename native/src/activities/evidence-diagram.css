@@ -1,0 +1,130 @@
+.ed-figure {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqh;
+  overflow: auto;
+  color: var(--ld-ink);
+  font:
+    500 clamp(13px, 2.6cqw, 22px) / 1.2 "DM Sans",
+    system-ui;
+}
+.ed-figure nav {
+  display: flex;
+  gap: 1cqw;
+  flex-shrink: 0;
+  align-items: center;
+}
+.ed-figure nav button {
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.92em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 2em;
+  padding: 0.26em 0.72em;
+}
+.ed-figure button[aria-pressed="true"] {
+  color: var(--ld-bg);
+  background: var(--ld-ink);
+}
+.ed-figure nav button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1;
+  gap: 2cqw;
+}
+.ed-grid article {
+  --accent: var(--ld-for);
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqh;
+  min-width: 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-top: 3px solid var(--accent);
+  padding: 2.5cqh 2cqw;
+  border-radius: 2px 2px 9px 9px;
+}
+.ed-grid article + article {
+  --accent: var(--ld-against);
+}
+.ed-grid header {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+.ed-grid header small {
+  color: var(--ld-soft);
+  font-size: 0.83em;
+}
+.ed-grid b {
+  font-size: 1.08em;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.ed-ruler {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6em;
+  align-items: center;
+}
+.ed-ruler div {
+  position: relative;
+  background: var(--ld-rule);
+  height: 0.6em;
+  border-radius: 0.4em;
+}
+.ed-ruler i {
+  display: block;
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+  animation: ed-in 0.5s ease-out;
+}
+.ed-ruler i:after {
+  content: "";
+  position: absolute;
+  right: -0.2em;
+  top: -0.21em;
+  width: 1em;
+  height: 1em;
+  box-sizing: border-box;
+  border-radius: 100%;
+  background: var(--ld-panel);
+  border: 0.25em solid var(--accent);
+}
+.ed-ruler strong {
+  font-size: 1.08em;
+  letter-spacing: -0.03em;
+}
+.ed-impact {
+  display: flex;
+  gap: 0.34em;
+  align-items: flex-start;
+  font-size: 0.94em;
+  text-wrap: pretty;
+}
+.ed-impact svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+@keyframes ed-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-figure * {
+    animation: none !important;
+  }
+}

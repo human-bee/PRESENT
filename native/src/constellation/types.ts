@@ -1,0 +1,25 @@
+import type { ReactNode } from 'react';
+import type { Activity, Claim } from '../../shared/activity';
+import type { DebateBrief } from '../../shared/debate-brief';
+import type { ObjectPatch, RoomObject } from '../../shared/room';
+import type { AudienceResult } from '../activities/debate-audience';
+export type Kind = 'question' | 'claim' | 'source' | 'diagram' | 'stage' | 'timer' | 'poll';
+export type FaceProps = {
+  kind: Kind;
+  mode: 'normal' | 'mini' | 'full';
+  w: number;
+  h: number;
+  activity: Activity;
+  object: RoomObject;
+  claim?: Claim;
+  question?: { id: string; text: string };
+  source?: DebateBrief['sources'][number];
+  brief?: DebateBrief;
+  score?: { percent: number; votes: number; total: number; simulated: boolean };
+  index: number;
+  open: (kind: Kind, key?: string) => void;
+  audience?: AudienceResult;
+  participantId: string;
+  patch: (value: ObjectPatch, requestId?: string) => unknown;
+  children?: ReactNode;
+};

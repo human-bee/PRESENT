@@ -1,0 +1,35 @@
+/* Every way of entering focus mode uses the native editor's instance state.
+   Keep the grid intact: the chat bubble and live device controls stay put. */
+.present-room[data-focus-mode] {
+  :is(.topbar, .people, .canvas-ui-toggle, .canvas-navigation, .activity-switcher,
+      .activity-menu, .tool-rail, .canvas-styles, .scene-strip) { visibility: hidden; }
+  .view-ribbon, .view-menu { visibility: visible; }
+
+  .bottom-area {
+    visibility: hidden;
+    box-shadow: none;
+  }
+  .ask-room, .voice-panel, .voice-error, .push-talk, .agent-progress.working,
+  .dock-button:is([data-action=listen], [data-action=mic], [data-action=camera], [data-action=screen]).active,
+  .dock-button[data-action=more]:has(.device-on),
+  .bottom-area:has([data-action=listen].active) [data-action=mic] {
+    visibility: visible;
+  }
+  .bottom-area .dock-button {
+    box-shadow: var(--lift), 0 0 0 1px var(--edge);
+  }
+  .bottom-area .dock-button:not(.active):not(:hover, [aria-expanded=true]) {
+    background: var(--surface);
+  }
+}
+
+/* The last status chip is the highest one. Open above it without moving
+   a recovery or stop button out from under the pointer. */
+.present-room .bottom-area:has(.composer) { z-index: 61; }
+.present-room .bottom-area:has(.agent-progress) { --progress-gap: 44px; }
+.present-room:not([data-focus-mode]) .bottom-area:has(.voice-caption) { --voice-gap: 46px; }
+.present-room :is(.agent-progress, .voice-caption) { anchor-name: --room-controls; }
+.present-room[data-focus-mode] .bottom-area :is(.voice-caption:not(.voice-error, .push-talk), .agent-progress:not(.working)) {
+  display: none;
+}
+.present-room:has(.activity-focus) .ask-room { visibility: hidden; }

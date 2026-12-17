@@ -1,0 +1,140 @@
+.as-piece {
+  --fg: #193c38;
+  --paper: #fffefa;
+  --accent: #57756c;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--fg);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1.3px #162f2f32,
+    0 6px 13px #1a22230c;
+  font:
+    500 17px / 1.15 "DM Sans",
+    sans-serif;
+}
+.as-piece[data-scene="crawl"] {
+  --paper: #fffaed;
+  --accent: #885421;
+  outline: 1px solid #8e6a382f;
+}
+.as-piece[data-assembly="motion"] {
+  --fg: #fcfcf2;
+  --paper: #132f32;
+  --accent: #d8f87a;
+}
+.as-piece[data-assembly="blocker"]:not([data-done="true"]) {
+  --accent: #b14e34;
+}
+.as-piece[data-assembly="decision"] {
+  --accent: #5440ab;
+}
+.as-piece[data-assembly="map"] {
+  --paper: #f7eac7;
+  box-shadow:
+    0 0 0 2px #aa7f4390,
+    0 8px 24px #3c2d1c20;
+}
+.as-piece[data-assembly="issue"] {
+  --accent: #544a9d;
+}
+.as-piece[data-done="true"] {
+  --accent: #12775c;
+}
+.as-piece fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  color: inherit;
+}
+.as-grip {
+  display: flex;
+  align-items: center;
+  user-select: none;
+  cursor: grab;
+  min-height: 36px;
+  max-height: 36px;
+  gap: 10px;
+  padding: 0 10px 0 15px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+.as-grip b {
+  font:
+    600 12px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  opacity: 0.69;
+}
+.as-grip .as-mark {
+  font-size: 21px;
+  opacity: 0.58;
+}
+.as-grip .as-here {
+  color: #1b7757;
+  letter-spacing: 0.06em;
+}
+.as-grip fieldset {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.as-grip button {
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 7px;
+  min-width: 28px;
+  padding: 2px 7px;
+  font:
+    650 16px / 1.35 "DM Sans",
+    sans-serif;
+}
+.as-grip button:hover,
+.as-grip button:focus-visible {
+  background: #d8f87a;
+  color: #17362e;
+}
+.as-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: auto;
+}
+.as-piece .as-mini {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 16px 5px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font:
+    650 20px / 1.32 "DM Sans",
+    sans-serif;
+}
+.as-mini small {
+  display: block;
+  font:
+    500 15px / 1.32 "DM Sans",
+    sans-serif;
+  color: var(--accent);
+}

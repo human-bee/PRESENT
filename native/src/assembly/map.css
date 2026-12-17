@@ -1,0 +1,72 @@
+.dungeon-chart,
+.dungeon-chart-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font:
+    500 18px / 1 "DM Sans",
+    system-ui,
+    sans-serif;
+  background: #f7eac7;
+  color: #163f39;
+  user-select: none;
+}
+.dungeon-chart-empty {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.dungeon-chart .dm-name {
+  font:
+    700 20px Georgia,
+    serif;
+  letter-spacing: -0.5px;
+}
+.dungeon-chart .dm-location {
+  outline: none;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0.78, 0.26, 1);
+}
+.dungeon-chart .dm-building {
+  transition: transform 0.28s ease;
+}
+.dungeon-chart .dm-location:is(:focus-visible, :hover) .dm-building {
+  transform: translateY(-5px);
+}
+.dungeon-chart .dm-location:is(:focus-visible, :hover) .dm-label {
+  stroke: #b34d34;
+  stroke-width: 4px;
+}
+.dungeon-chart .dm-token {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.dungeon-chart .dm-trail {
+  animation: dm-trace 0.8s cubic-bezier(0.1, 0.6, 0.3, 1);
+}
+@keyframes dm-trace {
+  from {
+    stroke-dashoffset: 126;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dungeon-chart * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.dungeon-chart .dm-player {
+  cursor: pointer;
+  outline: none;
+}
+.dungeon-chart .dm-player:is(:hover, :focus-visible) rect {
+  fill-opacity: 1;
+  stroke: #b34d34;
+  stroke-width: 2px;
+}

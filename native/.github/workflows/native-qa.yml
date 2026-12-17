@@ -1,0 +1,177 @@
+name: Native RoomOS QA
+
+on:
+  push:
+    branches: ['codex/present-ui-qa-*', 'codex/p[0-6]-*']
+  pull_request:
+    branches: ['codex/present-cloud-base-20260921', 'codex/present-ui-qa-*', 'codex/p[0-6]-*']
+  workflow_dispatch:
+    inputs:
+      cloud_staging:
+        description: 'Also exercise the isolated signed Railway staging service'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PRESENT_ENV_FILE: /tmp/present-no-provider-environment
+  OPENAI_API_KEY: ''
+  CEREBRAS_API_KEY: ''
+  TYPESAFE_API_KEY: ''
+  TYPESAFE_AI_API_KEY: ''
+  TYPESAFE_AI_API: ''
+  TYPSESAFE_AI_API: ''
+  LIVEKIT_API_KEY: ''
+  LIVEKIT_API_SECRET: ''
+
+concurrency:
+  group: native-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node --import tsx scripts/benchmarks/native-sync.ts
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local, release, invite, production]
+    env:
+      PRESENT_ENV_FILE: /tmp/present-no-provider-environment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Local UI, widgets, keyboard and two-person scenarios
+        if: matrix.profile == 'local'
+        run: |
+          npm run test:e2e -- --max-failures=5
+          npx playwright test --config tests/planning-review-playwright.config.ts
+      - name: Peer correction, timer, placement, reload and disk with render timings
+        if: matrix.profile == 'release'
+        run: npx playwright test --config tests/release-playwright.config.ts
+      - name: Signed owner, editor, viewer and revocation
+        if: matrix.profile == 'invite'
+        run: |
+          npx playwright test --config tests/access-playwright.config.ts
+          npm run build
+          PRESENT_RECOVERY_BROWSER=1 PRESENT_LAUNCH_BROWSER=1 PRESENT_RECOVERY_EVIDENCE_DIRECTORY=/tmp/present-recovery-browser PRESENT_LAUNCH_EVIDENCE_DIRECTORY=/tmp/present-launch-browser node --import tsx --test tests/work-browser-recovery.test.ts tests/launch-capabilities-browser.test.ts
+          PRESENT_CONTINUITY_BROWSER=1 PRESENT_CONTINUITY_EVIDENCE_DIRECTORY=/tmp/present-continuity-browser node --import tsx --test tests/room-continuity-browser.test.ts
+          PRESENT_BACKUP_BROWSER=1 PRESENT_BACKUP_EVIDENCE_DIRECTORY=/tmp/present-backup-browser node --import tsx --test tests/data-backup-browser.test.ts
+      - name: Production bundle and UI latency
+        if: matrix.profile == 'production'
+        run: |
+          npm run build
+          npx playwright test --config tests/production-playwright.config.ts
+          PRESENT_SOAK_SECONDS=30 npx playwright test --config tests/soak-playwright.config.ts --output test-results/short-meeting
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-browser-${{ matrix.profile }}
+          path: |
+            test-results/
+            playwright-report/
+            /tmp/present-access-browser-*/results/
+            /tmp/present-release-story-*/results/
+            /tmp/present-recovery-browser/
+            /tmp/present-launch-browser/
+            /tmp/present-planning-review-*/results/
+            /tmp/present-continuity-browser/
+            /tmp/present-backup-browser/
+          retention-days: 7
+
+  meeting-soak:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PRESENT_SOAK_SECONDS: '1200'
+      PRESENT_ENV_FILE: /tmp/present-no-provider-environment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Twenty-minute, three-participant recorded meeting QA
+        run: npx playwright test --config tests/soak-playwright.config.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-meeting-soak
+          path: |
+            test-results/**/*.png
+            test-results/**/*.json
+            test-results/**/*.md
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-meeting-participant-0
+          path: test-results/**/participant-0/*.webm
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-meeting-participant-1
+          path: test-results/**/participant-1/*.webm
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-meeting-participant-2
+          path: test-results/**/participant-2/*.webm
+          retention-days: 7
+
+  cloud-staging:
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/codex/present-ui-qa-')) || (github.event_name == 'workflow_dispatch' && inputs.cloud_staging)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Wait for isolated staging health
+        run: node scripts/wait-staging.mjs
+      - name: Signed hosted room, real WebSocket peers and widget actions
+        run: npx playwright test --config tests/cloud-playwright.config.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-cloud-staging
+          path: |
+            test-results/cloud/**/*.json
+            test-results/cloud/licensing-blocker.png
+          retention-days: 7

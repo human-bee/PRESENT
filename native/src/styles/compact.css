@@ -1,0 +1,203 @@
+/* Touch layout for the shared canvas. Keep the native tools in place. */
+.present-room[data-compact] {
+  --gutter: 10px;
+  --dock-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  --tap: 42px;
+
+  /* The toolbar swatch opens the same style panel on demand. */
+  .tlui-layout__top__right .tlui-style-panel { display: none; }
+  .bottom-area {
+    anchor-name: --room-dock;
+    width: fit-content;
+    padding: 4px;
+    gap: 2px;
+    grid-template-columns: repeat(5, var(--tap));
+    box-shadow: 0 2px 10px #16241110, 0 1px 2px #1624110a;
+  }
+  .dock-button, .canvas-tools-button {
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+  }
+  [data-action="more"] { grid-column: 5; position: relative; }
+  [data-action="more"][aria-expanded="true"] { background: #edf2e8; }
+  .device-on {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 100%;
+    background: #579024;
+  }
+  .composer input { font-size: 16px; text-overflow: ellipsis; }
+  .composer .send { height: 36px; width: 36px; }
+  .voice-caption {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    min-height: 36px;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .bottom-area:has(.agent-progress) .voice-caption { bottom: calc(100% + 49px); }
+  &:has(.tlui-main-toolbar--horizontal, .tlui-focus-button) {
+    --dock-bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+    .bottom-area { bottom: calc(anchor(--drawing-tools top, 104px) + 10px); }
+  }
+  &:has(.tlui-main-toolbar [aria-expanded="true"]) .bottom-area { visibility: hidden; }
+
+  /* Keep drawers on the visible screen, including short landscape viewports. */
+  .popover {
+    z-index: 78;
+    left: anchor(--room-dock center, 50%);
+    bottom: calc(anchor(--room-dock top, calc(var(--dock-bottom) + 52px)) + 10px);
+    width: min(440px, calc(100vw - 2 * var(--gutter)));
+    max-width: calc(100vw - 2 * var(--gutter));
+    max-height: min(58dvh, calc(100dvh - var(--dock-bottom) - 82px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 18px;
+  }
+  &:has(> .popover) .voice-caption,
+  &:has(.voice-panel) .voice-caption:not(.voice-error) { visibility: hidden; }
+  /* Keep a connection failure readable while its recovery controls are open. */
+  .voice-error { width: min(304px, 100vw - 24px); max-width: none; max-height: 80px; overflow: auto; }
+  &:has(.voice-error) .voice-panel {
+    bottom: calc(var(--dock-bottom) + 150px);
+    bottom: calc(anchor(--room-controls top, calc(var(--dock-bottom) + 140px)) + 10px);
+    max-height: min(58dvh, max(110px, calc(100dvh - var(--dock-bottom) - 260px)));
+  }
+  .popover :is(input, textarea, select) { font-size: 16px; }
+  .room-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    gap: 4px;
+  }
+  .room-tools .dock-button {
+    position: static;
+    grid-area: auto;
+    box-shadow: none;
+    display: flex;
+    justify-content: flex-start;
+    gap: 9px;
+    min-height: 48px;
+    width: 100%;
+    height: auto;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #f5f7f2;
+    font-size: 13px;
+    text-align: left;
+  }
+  .room-tools .dock-button::after { content: attr(aria-label); }
+  .room-tools button svg { flex: none; color: #536649; }
+  .room-tools .dock-button:is(:active, .active) { background: #e1efcf; }
+  .invite { min-height: 40px; }
+  .canvas-navigation {
+    display: flex;
+    width: var(--tap);
+    height: var(--tap);
+    inset: 62px 10px auto auto;
+    padding: 0;
+  }
+  .canvas-navigation [aria-label="Fit everything"] { width: 100%; height: 100%; }
+  .activity-switcher button { min-height: var(--tap); }
+  .activity-menu { top: 110px; max-height: calc(100dvh - 124px); }
+  .toast { top: 112px; width: max-content; z-index: 85; }
+
+  /* One row for the room and canvas shortcuts below the native page menu. */
+  .canvas-ui-toggle { inset: 62px 58px auto auto; }
+  .activity-switcher { inset: 62px 106px auto auto; flex-direction: column; align-items: flex-end; }
+  .activity-switcher .activity-reopen { max-width: 180px; }
+  .topbar {
+    inset: 62px auto auto 10px;
+    width: min(336px, calc(100vw - 209px));
+    height: var(--tap);
+    gap: 6px;
+    padding: 3px 4px 3px 10px;
+  }
+  .brand span, .top-divider { display: none; }
+  .room-title { flex: 1; min-width: 0; width: 0; }
+  @media (max-width: 565px) {
+    .activity-switcher button { padding-inline: 9px; }
+  }
+  @media (max-width: 359px) {
+    --tap: 40px;
+    .brand, .room-status { display: none; }
+    .topbar { width: calc(100vw - 206px); }
+    .room-tools .dock-button { padding-inline: 6px; font-size: 12px; }
+  }
+  @media (min-width: 650px) {
+    .canvas-ui-toggle { inset: 12px auto auto 139px; }
+    .activity-switcher { inset: 12px auto auto 188px; align-items: flex-start; }
+    .activity-menu { top: 64px; max-height: calc(100dvh - 78px); }
+    .canvas-navigation { inset: 12px 181px auto auto; }
+    .people:not(:has(.has-video)) { max-width: 61px; flex-wrap: nowrap; overflow-x: auto; }
+    .topbar {
+      inset: 12px 233px auto 288px;
+      margin-inline: auto;
+      width: min(360px, calc(100vw - 528px));
+    }
+    @media (width < 750px) {
+      .invite svg { display: none; }
+      .people:not(:has(.has-video)) { right: 80px; }
+      .canvas-navigation { right: 150px; }
+      .topbar { right: 198px; width: calc(100vw - 496px); }
+    }
+    .toast { top: 66px; }
+  }
+  /* Above the horizontal tools, share one row with undo and selection
+     actions so rotating a phone leaves more height for drawing. */
+  @media (min-width: 560px) and (width < 1152px) {
+    &:has(.tlui-main-toolbar--horizontal, .tlui-focus-button) {
+      --dock-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+      .bottom-area {
+        bottom: var(--dock-bottom);
+        left: calc(50% - 6px);
+        .composer { max-width: calc(100vw - 244px); }
+        right: auto;
+        margin-inline: 0;
+      }
+      .tlui-main-toolbar__extras {
+        position: fixed;
+        inset: auto auto calc(var(--dock-bottom) + 2px) calc(50% - 228px);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .tlui-main-toolbar__extras__controls {
+        border-radius: 12px;
+        margin: 0;
+        height: 44px;
+      }
+      .tlui-main-toolbar__lock-button { position: static; }
+    }
+    .popover { left: min(anchor(--room-dock center, 50%), calc(100% - 232px)); }
+  }
+  @media (min-width: 1152px) {
+    &:has(.tlui-main-toolbar--horizontal, .tlui-focus-button) {
+      --dock-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      .bottom-area {
+        --tap: clamp(38px, 10vw - 77px, 42px);
+        gap: 0;
+        left: calc(50% + 259px);
+        left: calc(anchor(--drawing-tools right, calc(50% + 247px)) + 12px);
+        right: auto;
+        bottom: var(--dock-bottom);
+        margin-inline: 0;
+      }
+      .popover { left: min(anchor(--room-dock center, 50%), calc(100% - 232px)); }
+    }
+  }
+}
+
+/* Keep the input above the software keyboard when the layout viewport stays tall. */
+.present-room[data-compact][data-keyboard-open] {
+  .bottom-area:has(.composer input:focus) { bottom: calc(var(--keyboard-inset) + 6px); }
+  .popover:focus-within {
+    bottom: calc(var(--keyboard-inset) + 8px);
+    max-height: calc(100dvh - var(--keyboard-inset) - 24px);
+  }
+}

@@ -1,0 +1,67 @@
+.present-room .guest-invites {
+  top: max(64px, calc(env(safe-area-inset-top) + 54px));
+  right: max(12px, env(safe-area-inset-right));
+  width: min(376px, calc(100vw - 24px));
+  max-height: calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 16px 20px;
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--room-text, var(--ink));
+  box-shadow: var(--lift);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.guest-invites header button { padding: 0; width: 32px; height: 32px; font-size: 20px; }
+.guest-invites section { padding: 16px 0 2px; }
+.guest-invites section + section { border-top: 1px solid var(--edge); margin-top: 12px; }
+.guest-invites .guest-line { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.guest-invites section h3 { margin: 0; font-size: 16px; letter-spacing: -.35px; }
+.guest-invites section p, .guest-invites small { font-size: 13px; color: var(--room-muted, #61685f); line-height: 1.45; margin: 6px 0 0; }
+.guest-invites a { color: var(--room-accent, #39572d); font-weight: 600; text-underline-offset: 3px; }
+.guest-invites .guest-roles { display: flex; gap: 4px; background: var(--room-soft, #f1f2ee); border-radius: 13px; padding: 4px; margin: 14px 0 9px; }
+.present-room .guest-invites .guest-roles button { flex: 1; border: none; background: none; color: inherit; font-weight: 550; }
+.present-room .guest-invites .guest-roles button[aria-pressed=true] { background: var(--surface); box-shadow: var(--lift); }
+.present-room[data-theme] .access-panel.guest-invites button.make-guest, .access-entry.guest-entry button {
+  background: var(--room-accent, #dafa85); color: #20301b; font-weight: 650; border: none;
+  margin: 14px 0 4px; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 42px; gap: 6px; border-radius: 12px;
+}
+.present-room[data-theme] .access-panel.guest-invites button.make-guest:hover { background: #c6ed68; color: #20301b; }
+.guest-invites ul { margin: 0; }
+.guest-invites ul li { flex-wrap: nowrap; gap: 6px; font-size: 13px; }
+.guest-invites li span { flex: 1; min-width: 60px; }
+.guest-invites li small { display: block; margin-top: 2px; }
+.guest-invites .guest-result { font-size: 13px; margin: 8px 0 0; padding: 10px; border-radius: 8px; background: var(--room-active, #eff6df); }
+.guest-room[data-viewer] .canvas-ui-toggle { display: none; }
+.guest-room .guest-bar, .guest-notice {
+  pointer-events: auto; position: fixed; z-index: 255; top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 4px;
+  background: var(--surface); color: var(--room-text, var(--ink)); border: 1px solid var(--edge);
+  box-shadow: var(--lift); border-radius: 24px; padding: 4px 5px 4px 14px; font-size: 13px;
+}
+.guest-bar .guest-role { margin-right: 6px; }
+.guest-room[data-theme=dark] .guest-bar button { color: var(--room-text); background: var(--room-soft); }
+.guest-room[data-theme=dark] .guest-bar button[aria-pressed=true] { color: var(--room-accent); background: var(--room-active); }
+.guest-bar button { background: var(--room-soft, #eef1e8); border: 0; color: inherit; border-radius: 20px; padding: 10px; cursor: pointer; }
+.guest-bar button[aria-pressed=true] { background: var(--room-active, #dcf3a5); }
+.guest-notice { top: 70px; padding: 12px 16px; max-width: calc(100vw - 32px); }
+.guest-cameras { position: fixed; bottom: 86px; left: 14px; width: min(190px, 24vw); max-height: calc(100dvh - 185px); overflow: auto; z-index: 210; }
+.guest-cameras video { display: block; width: 100%; margin-bottom: 4px; border-radius: 12px; }
+.guest-room[data-focus-mode] .guest-bar:not(:hover):not(:focus-within) { opacity: .65; }
+@media (max-width: 690px) {
+  .guest-room .guest-bar { font-size: 12px; }
+  @media (max-width: 329px) { .guest-bar .guest-role { display: none; } }
+  .guest-bar:has(button[aria-pressed]) .guest-role { display: none; }
+  .guest-bar button { padding: 10px 7px; }
+  .guest-room .guest-bar:has(button[aria-pressed]) { top: 63px; }
+  .guest-cameras { bottom: 105px; }
+  .present-room .guest-invites { padding: 14px; }
+}
+@media (prefers-color-scheme: dark) {
+  .access-entry.guest-entry { background: #141517; }
+  .guest-entry .access-card { background: #222326; border-color: #3b3e40; color: #f0f1ed; }
+  .guest-entry .access-card p { color: #b4bbb2; }
+  .guest-entry .access-card input { background: #303235; color: #f0f1ed; border-color: #494d4c; }
+}
