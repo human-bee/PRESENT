@@ -1,0 +1,209 @@
+.poll-orbit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  overflow: auto;
+  padding: 3cqw;
+  color: #fff8fc;
+  background: radial-gradient(ellipse at 64% 20%, #5b284c, #2a0d29 51%, #180819);
+  touch-action: pan-y;
+}
+.poll-preamble {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 3.9cqh, 34px);
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: 4px;
+}
+.poll-preamble .poll-live:before {
+  background: #c0f640;
+}
+.poll-widget .poll-preamble h2 {
+  font-size: clamp(21px, 4.55cqw, 62px);
+}
+.poll-widget .poll-preamble .poll-actions {
+  align-items: flex-start;
+}
+.poll-widget .poll-preamble .poll-actions button {
+  background: #ffffff08;
+  border-color: #ffffff55;
+}
+.poll-widget .poll-preamble .poll-actions .poll-toggle,
+.poll-widget .poll-preamble .poll-actions button:hover {
+  background: #dbf7a8;
+  color: #2c1d26;
+  border-color: transparent;
+}
+.poll-widget .poll-preamble .poll-actions .poll-toggle:hover {
+  background: white;
+}
+.poll-your-choice {
+  display: block;
+  line-height: 1.35;
+  color: #e4cdda;
+  font-size: clamp(13px, 1.95cqw, 23px);
+  overflow-wrap: anywhere;
+}
+.poll-wheel {
+  position: relative;
+  flex: none;
+  width: min(58cqw, 91cqh);
+  aspect-ratio: 1;
+  container: wheel / size;
+  isolation: isolate;
+  border-radius: 50%;
+  border: 1.5px solid #fff6eaac;
+  box-shadow:
+    0 0 22px #ffbdd25c,
+    0 2px 11px #0e030a55,
+    inset 0 0 15px #ffe1eb55;
+  background: radial-gradient(closest-side, #230a21, #310b29 76%, #120517);
+}
+.poll-wheel .option {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 33%;
+  height: 31%;
+  flex-direction: column;
+  text-align: center;
+  font: 400 5.5cqw / 1 var(--serif);
+  letter-spacing: -0.025em;
+  color: white;
+}
+.poll-wheel .poll-sector {
+  position: absolute;
+  width: 303.03%;
+  height: 322.581%;
+  background:
+    radial-gradient(
+      closest-side,
+      #ffffff40,
+      var(--shade) 38%,
+      var(--shade) 84%,
+      #ffffff33 84.5%,
+      var(--shade) 85%,
+      var(--shade) 95%,
+      #fff6 100%
+    ),
+    linear-gradient(165deg, var(--shade), #ffffff02);
+  clip-path: var(--segment);
+  border-radius: 50%;
+  transition: filter 0.2s;
+}
+.poll-wheel .option:not(:disabled):hover .poll-sector,
+.poll-wheel .option[data-target="true"] .poll-sector {
+  filter: brightness(1.55);
+}
+.poll-wheel .option:is([aria-pressed="true"], [data-target="true"]) .poll-sector {
+  box-shadow: inset 0 0 8cqw var(--glow);
+}
+.poll-wheel .poll-pearl {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  width: 5.7%;
+  aspect-ratio: 1;
+  border: 1px solid #ffffffe3;
+  border-radius: 50%;
+  box-shadow:
+    0 0 2.4cqw var(--glow),
+    inset 0 0 0.7cqw white;
+  background: radial-gradient(
+    circle at 35% 25%,
+    white,
+    #ffffffaa 13%,
+    var(--glow) 40%,
+    var(--shade) 70%,
+    #fffa
+  );
+}
+.poll-wheel .my-pearl {
+  color: #25091f;
+  outline: 1px solid white;
+  outline-offset: 2px;
+  cursor: grab;
+}
+.poll-wheel .poll-orbit-label {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: none;
+  padding-bottom: 0.3cqw;
+}
+.poll-wheel .option strong {
+  position: relative;
+  font-weight: 400;
+  font-size: 7.5cqw;
+}
+.poll-wheel .option svg {
+  width: 60%;
+  max-height: 7cqw;
+  position: relative;
+  margin-top: 0.75cqw;
+  color: var(--glow);
+}
+.poll-wheel .poll-tick {
+  color: #daff9e;
+  margin-right: 0.5cqw;
+}
+.poll-wheel[data-compact="true"] .option {
+  font-size: 4.15cqw;
+  width: 33%;
+}
+.poll-wheel[data-compact="true"] .option strong {
+  font-size: 6cqw;
+}
+.poll-hub {
+  width: 21%;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #3b2130;
+  background: radial-gradient(ellipse at 50% 75%, #fff, #fff9ed 75%, #eee7e1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #6f4561,
+    0 0 0 3px #fff,
+    0 0 3cqw #fff7;
+  font-size: 3cqw;
+}
+.poll-hub b {
+  font: 400 7cqw / 1 var(--serif);
+}
+@container poll (width < 550px) or (aspect-ratio < 1 / 1) {
+  .poll-orbit {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 16px;
+  }
+  .poll-preamble {
+    flex: none;
+    width: 100%;
+    gap: 8px;
+    max-height: none;
+    overflow: visible;
+  }
+  .poll-widget .poll-preamble h2 {
+    font-size: clamp(22px, 6cqw, 44px);
+  }
+  .poll-wheel {
+    width: min(85cqw, 480px);
+  }
+}

@@ -1,0 +1,35 @@
+{
+"standup":[
+["Nina","Morning, everybody. Let's start a standup for the mobile launch. I'm Nina, I'll keep us on track. Could we sketch this out as we go?","Start the standup","motion","mobile|launch|stand.?up"],
+["Leo","Hey, it's Leo. Yesterday I got sign-in working on Android. Today I'm doing the offline retry. Could you put that down as my task?","Assign offline retry to Leo","task","retry|offline"],
+["Priya","Priya here. I can test the retry, but the test build still crashes when I open the camera. That's blocking me.","Capture the camera blocker","blocker","camera|crash"],
+["Sam","It's Sam. Hang on, that crash sounds familiar. Can we look up P R E dash one seven five in Linear and put the actual issue here?","Retrieve the spoken Linear issue","issue","175"],
+["Nina","Let's keep that ticket separate. Sam, could you take the camera fix? Priya needs a new build before lunch.","Assign the camera fix to Sam","task","camera|crash|build"],
+["Sam","Yep. Sam here. The camera fix is already in review. I'll push the build as soon as it clears.","Update the existing camera work","task","camera|crash|build"],
+["Leo","Actually, correction from Leo. Don't give me the offline retry. Move that task to Priya. I'm taking the release notes instead.","Reassign retry and capture release notes","task","release|notes"],
+["Priya","That works. Hey, should we rush this out to everybody? I'm worried about phones we haven't tested.","Keep a question separate from approval","hold",""],
+["Nina","Let's decide. We'll roll out to ten percent first. No wider release until Priya clears the camera test.","Record the rollout gate","decision","ten|10|rollout"],
+["Sam","Okay, I just sent the new build. I'll check off my camera fix here. Priya, can you try it now?","Capture the handoff","any","build|camera"],
+["Priya","Yep, it's Priya. The camera opens fine on the new build. Clear that blocker for me. I'll run the offline test next.","Resolve the original blocker","blocker","camera|crash|test"],
+["Nina","Great. Final change, team. Make the rollout five percent instead of ten. We're still waiting on the offline test.","Revise the existing decision","decision","five|5"],
+["Leo","Leo again. My release notes are finished. Priya, I left the test device on your desk.","Complete the notes","task","release|notes"]
+],
+"crawl":[
+["Guide","Want to play a dungeon crawl? I'll be the guide. Let's call it The Bell Below. Draw our map as we explore, starting at a mossy gate.","Discover the gate and map","room","gate|moss"],
+["Pip","I'll play Pip, a fox scout. Six health, and I've got a coil of rope. I'll listen at that gate before we go in.","Add the scout and rope","hero","Pip|scout|fox"],
+["Fern","I'm Fern, the mage, with four health. I'm bringing a little brass lantern. Pip, point it down there, would you?","Add the mage and lantern","hero","Fern|mage"],
+["Guide","Beyond the gate, the two of you reach a flooded library. The books are floating. A sleepy owl on the shelf asks you to find its missing bell.","Explore the flooded library","room","flood|library"],
+["Pip","Pip here. Is that glow under the water a reflection? I want to look closer. Can we have a twenty-sided die on the table? I'll roll it myself.","Put a real d20 on the table","roll",""],
+["Guide","@roll","Resolve the actual human roll","item","crystal"],
+["Fern","Wait, Pip, I think the crystal fits the lantern. I'll take it from you. Let's set the blue crystal into Fern's lantern.","Transfer the crystal to Fern","item","crystal|lantern"],
+["Guide","The beam reveals a doorway. Both of you step from the library onto a narrow glass bridge. Pip slips and loses two health. Fern is fine.","Move to the bridge and apply damage","room","bridge|glass"],
+["Pip","Ouch. I'll use my rope to steady us on the bridge. Fern, could you hold the light still?","Use a shared item","any","rope|bridge|steady"],
+["Fern","Just a second. What if we go back to the library instead? No, let's stay here. Sorry, thinking aloud.","Reject a hypothetical move","hold",""],
+["Guide","It holds. Across the bridge you both enter a moonlit shrine. There, under a stone bowl, is the tiny silver bell. Fern picks it up.","Discover the shrine and recover the bell","room","shrine|moon"],
+["Fern","Pip, take a breath. I'm restoring one health to Pip. Just one. Then we should take the bell back to the owl.","Heal the same hero","hero","pip|scout|fox"],
+["Pip","Yeah. Let's head back. We're both back in the flooded library now. Same room, same owl. Fern, do you want to do the honors?","Revisit an existing room","room","library|flood"],
+["Guide","Fern hands the silver bell to the owl. It rings once, and every book floats back to its shelf. That's it. Our quest is complete.","Finish the shared quest","goal","bell|owl|find|return"]
+],
+"high":["Guide","Nice roll, Pip. You spot a blue crystal through the water without getting wet. Pip pockets the crystal. The owl looks impressed."],
+"low":["Guide","A low roll! Pip gets soaked reaching into the water, but comes up with a blue crystal in his pocket. He's embarrassed, but no damage."]
+}

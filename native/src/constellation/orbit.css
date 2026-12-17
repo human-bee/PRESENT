@@ -1,0 +1,159 @@
+.orbit-tile {
+  --tone: #42635a;
+  --surface: #fffef9;
+  --ink: #142f2a;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1.5px #12382a20,
+    0 7px 14px #12382a09,
+    0 2px 2px #12382a0a;
+  overflow: hidden;
+  font:
+    500 16px / 1.17 "DM Sans",
+    system-ui,
+    sans-serif;
+}
+.orbit-tile[data-orbit="claim"][data-stance="0"] {
+  --tone: #126951;
+  --surface: #eff9f1;
+}
+.orbit-tile[data-orbit="claim"][data-stance="1"] {
+  --tone: #ab421d;
+  --surface: #fff3eb;
+}
+.orbit-tile[data-orbit="question"] {
+  --surface: #edf8ce;
+}
+.orbit-tile:is([data-orbit="stage"], [data-orbit="timer"]):not([data-mode="full"]) {
+  --surface: #142f2a;
+  --ink: #f7faec;
+  --tone: #cbeb95;
+}
+.orbit-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  flex: none;
+  padding: 0 10px 0 16px;
+  cursor: grab;
+  user-select: none;
+  color: var(--tone);
+  white-space: nowrap;
+}
+.orbit-grip {
+  font-size: 20px;
+  opacity: 0.62;
+}
+.orbit-name {
+  font-size: 14px;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.orbit-context,
+.orbit-state {
+  font-size: 15px;
+  opacity: 0.85;
+}
+.orbit-state::before {
+  content: "● ";
+  font-size: 13px;
+}
+.orbit-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+.orbit-actions button {
+  border: none;
+  min-width: 30px;
+  height: 29px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font:
+    600 17px "DM Sans",
+    sans-serif;
+  line-height: 1;
+  padding: 2px 8px;
+}
+.orbit-actions button:hover {
+  color: #132f29;
+  background: #d8f677;
+}
+.orbit-content,
+.orbit-expanded,
+.orbit-original {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.orbit-content {
+  cursor: default;
+}
+.orbit-original,
+.orbit-expanded {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.orbit-mapping {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #e3f3d1;
+}
+.orbit-mapping select {
+  color: #163c32;
+  font: inherit;
+  border: 1px solid #abc8b5;
+  border-radius: 7px;
+  padding: 6px;
+}
+.orbit-loading {
+  padding: 26px;
+  font-size: 25px;
+  color: #196348;
+}
+.orbit-loading p {
+  font:
+    400 29px / 1.13 Georgia,
+    serif;
+}
+.orbit-launch {
+  background: #d8f677 !important;
+  color: #14342a !important;
+  font-weight: 700 !important;
+}
+.orbit-tile [data-testid="orbit-motion"] .room-activity {
+  width: 100%;
+  height: 100%;
+}
+fieldset.orbit-content,
+fieldset.orbit-actions {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+  color: inherit;
+}
+fieldset.orbit-actions {
+  margin-left: auto;
+}

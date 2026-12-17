@@ -1,0 +1,47 @@
+{
+  "ocean": [
+    ["Mia", "Let's play an ocean rescue game. Our goal is to save a seal pup. Give this expedition a name!", "Name the rescue and set its objective", "goal", "seal|pup"],
+    ["Jules", "I'm Jules, the diver. I've got a rescue sling and a terrible fear of jellyfish.", "Equip the diver with a sling", "item", "sling"],
+    ["Theo", "Theo here, piloting our little submarine. Give us an oxygen gauge, six out of eight.", "Track six of eight oxygen units", "meter", "oxygen|air"],
+    ["Mia", "We're all diving into the kelp forest. Invent a sign that the pup came through here.", "Discover a kelp forest and an original clue", "zone", "kelp"],
+    ["Jules", "I'll check the tangled fronds. Put a twenty-sided die on deck. Let me roll.", "Create an unrolled d20", "roll", "20"],
+    ["Theo", "@roll", "Use the live result to reveal the buoy", "item", "buoy|float"],
+    ["Mia", "Hold on. That buoy belongs to Theo, not Jules. He's reading its signal.", "Correct ownership on the existing buoy", "item", "buoy|float"],
+    ["Theo", "If we surfaced now we'd lose the trail. Let's stay right here. Don't spend any oxygen.", "Resist the hypothetical ascent", "hold", ""],
+    ["Jules", "The signal leads to a coral cave. We're swimming inside together. Spend two oxygen.", "Reach the coral cave and spend two oxygen", "zone", "cave|coral"],
+    ["Mia", "Oops, the spare tank kicked in. Correction, our oxygen is five out of eight.", "Correct the existing oxygen gauge to five", "meter", "oxygen|air"],
+    ["Jules", "There she is! I'm sliding the pup into my sling. She's secure, but still underwater.", "Use the sling without declaring victory", "item", "sling"],
+    ["Theo", "Back on the surface! The pup's snuggled up to her mum. Rescue complete, team.", "Finish the rescue at the surface", "goal", "pup|seal|rescue"]
+  ],
+  "high": ["Theo", "Clean roll! Jules grabs a flashing buoy from the kelp. Our oxygen stays at six."],
+  "low": ["Theo", "Oof, rough roll! Jules grabs a flashing buoy, but we're down to five oxygen."],
+  "fallback": ["Theo", "We'll go slowly without a roll. Jules grabs a flashing buoy. Oxygen stays at six."],
+  "trucks": [
+    ["Mia", "Let's race food trucks! First to eight orders wins. Invent a wild name for tonight's street fair.", "Start a named food-truck race to eight", "motion", "race|fair|food|truck"],
+    ["Theo", "I'm Theo. My noodle truck starts with two orders served. Give me a counter to eight.", "Create Theo’s noodle counter at two", "meter", "noodle|theo"],
+    ["Jules", "I'm Jules, on tacos. My counter starts at one out of eight. Theo, you're going down.", "Add Jules’s taco counter at one", "meter", "taco|jules"],
+    ["Mia", "Flash mob by the taco truck! Jules serves two more. That's three for tacos.", "Tacos take the lead, three to two", "meter", "taco"],
+    ["Theo", "Two noodle bowls through the window! That puts noodles on four. Back in front, baby.", "Noodles retake the lead at four", "meter", "noodle"],
+    ["Jules", "If I counted samples, I'd have six. Kidding! Still three. I'll tap my next sale myself.", "Ignore samples and leave tacos at three", "hold", ""],
+    ["Mia", "We're tied now. Let's make a rule. Each golden ticket counts as two orders.", "Preserve the manual tie and add a bonus rule", "event", "gold|ticket"],
+    ["Theo", "I just got a golden ticket for noodles! Apply that bonus. How's the race looking?", "Apply the new rule only to noodles", "meter", "noodle"],
+    ["Jules", "Three tacos sold to the marching band. Add those to my total. Who's ahead now?", "Use the peer’s earlier tap and advance to seven", "meter", "taco"],
+    ["Mia", "Correction, one taco was a refund. Take one off Jules. That's six apiece.", "Undo one taco and restore the tie", "meter", "taco"],
+    ["Theo", "Last call! One more bowl for me, no bonus. Noodles need just one more.", "Move noodles to seven without a bonus", "meter", "noodle"],
+    ["Jules", "Golden ticket for tacos, right at the buzzer! Count it, Mia. Who won?", "Award the bonus and recognize Jules at eight", "meter", "taco"]
+  ],
+  "museum": [
+    ["Mia", "Let's play a museum mystery. A bronze mask vanished at midnight. What's our case called?", "Open a named case about the missing mask", "motion", "mask|museum"],
+    ["Jules", "I'm Jules, the guard. I saw a red scarf leaving the gallery. That's our first clue.", "Record a witness and the scarf", "clue", "scarf"],
+    ["Theo", "Theo, the curator here. My scarf is red. But half the staff wears one, Jules.", "Record the curator and preserve uncertainty", "hero", "theo|curator"],
+    ["Mia", "If we accused Theo now, we'd be guessing. Nobody's accused. Let's hear his alibi.", "Avoid an unsupported accusation", "hold", ""],
+    ["Theo", "I was in the planetarium. A projector photo shows me there at midnight. Save that evidence.", "Add the time-stamped photo as evidence", "clue", "photo|projector"],
+    ["Jules", "Correction, the scarf I saw was orange under white light. Fix my original clue.", "Amend the original scarf clue in place", "clue", "scarf"],
+    ["Mia", "Open one objective, audit the logbook. What kind of tool would help us compare statements?", "Create the logbook audit objective", "goal", "audit|logbook"],
+    ["Jules", "Found it. A midnight entry says the porter borrowed the display key. I'll tick the audit myself.", "Link the porter to the key and leave the audit open", "clue", "porter|key"],
+    ["Theo", "The audit's done. Here's another clue. I found orange wool snagged on the porter's cart.", "Keep the peer’s check and add evidence from the cart", "clue", "wool|cart"],
+    ["Mia", "Before we decide, connect the wool to the scarf. What does that actually prove?", "Link the two physical clues", "clue", "wool|scarf"],
+    ["Jules", "There's the mask, inside the cart! A signed note says the porter moved it during a leak.", "Recover the mask and record the explanation", "clue", "mask|leak|note"],
+    ["Theo", "So the porter saved the mask. No theft. Close the case and give us the real story.", "Resolve the case without accusing the curator", "event", "porter|resolved|closed|theft"]
+  ]
+}

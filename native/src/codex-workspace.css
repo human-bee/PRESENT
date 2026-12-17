@@ -1,0 +1,170 @@
+.present-room .popover.codex-desk {
+  position: fixed;
+  inset: max(68px, env(safe-area-inset-top)) 14px auto auto;
+  width: min(445px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 158px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  color: var(--room-text, #1b3027);
+  background: var(--surface, #fff);
+  border: 1px solid var(--edge, #1f443225);
+  border-radius: 20px;
+  box-shadow: 0 8px 38px #08160c26;
+  pointer-events: auto;
+  transform: none;
+  z-index: 410;
+  font:
+    500 14px/1.44 'DM Sans',
+    system-ui,
+    sans-serif;
+}
+.codex-desk :is(header, nav, form, fieldset div) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.codex-desk fieldset div {
+  flex-wrap: wrap;
+}
+.codex-desk :is(h2, p) {
+  margin: 0;
+}
+.present-room .popover.codex-desk header {
+  justify-content: space-between;
+}
+.present-room .popover.codex-desk h2 {
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  margin: 0 auto 0 0;
+}
+.codex-desk :is(fieldset, article, section) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.codex-desk fieldset {
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 2px;
+}
+.codex-desk :is(p, strong, small, a) {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.codex-desk p {
+  max-height: min(355px, 43dvh);
+  overflow: auto;
+  cursor: text;
+}
+.codex-desk small {
+  color: var(--room-muted, #59675d);
+  font-size: 12px;
+}
+.codex-desk article {
+  padding: 12px 2px;
+  border-top: 1px solid var(--edge, #23452025);
+}
+.codex-desk :is(button, select, input, textarea) {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  border: 1px solid var(--edge, #17452026);
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 10px;
+  min-height: 36px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.35;
+}
+.codex-desk :is(input, textarea) {
+  flex: 1;
+  font-size: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.codex-desk textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.codex-desk .desk-draft {
+  min-height: min(36dvh, 290px);
+}
+.codex-desk button {
+  cursor: pointer;
+}
+.codex-desk button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.codex-desk button:hover {
+  background: var(--room-hover, #f2f5ee);
+}
+.codex-desk button:is([aria-pressed='true'], .primary),
+.codex-desk .desk-target {
+  background: var(--room-active, #e8f3dd);
+  color: var(--room-accent, #243f24);
+}
+.codex-desk .desk-target {
+  border-radius: 12px;
+  padding: 12px;
+  gap: 6px;
+}
+.codex-desk a {
+  color: var(--room-accent, #215f46);
+  text-decoration: underline;
+}
+.codex-desk img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  max-height: 300px;
+  border-radius: 10px;
+}
+.codex-desk nav {
+  background: var(--room-soft, #f2f4ef);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.codex-desk nav button {
+  flex: 1;
+  border: 0;
+  font-weight: 650;
+  padding-inline: 4px;
+}
+.codex-desk button.desk-row {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 11px;
+  height: auto;
+}
+.codex-desk [role='status'] {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px), (max-height: 520px) {
+  .present-room .popover.codex-desk {
+    inset: 8px;
+    width: auto;
+    max-height: calc(100dvh - 16px);
+    padding: 12px;
+  }
+  .codex-desk :is(input, textarea) {
+    font-size: 16px;
+  }
+}

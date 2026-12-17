@@ -1,0 +1,40 @@
+[data-game-voice="true"] .bottom-area.overlay {
+  --voice-caption-bottom: calc(var(--dock-bottom, 25px) + 65px);
+  width: fit-content;
+  max-width: calc(100vw - 12px);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 3px;
+}
+[data-game-voice="true"] .game-voice-trigger, [data-game-voice="true"] .game-voice-start {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 8px 14px; border-radius: 24px; min-height: 42px; white-space: nowrap;
+  font-size: 15px; font-weight: 650; color: #193d28; background: #e7ff9a; touch-action: manipulation;
+}
+[data-game-voice="true"] .game-voice-trigger.active {background: #214133;color: white}
+[data-game-voice="true"] .game-voice-start {width:100%;margin-top: 5px}
+[data-game-voice="true"] .game-voice-start:disabled{opacity:.55}
+[data-game-voice="true"] .bottom-area .voice-caption {font-size:14px;min-height:38px;color:#32483a}
+[data-game-voice="true"] .bottom-area .game-voice-panel {
+  bottom: var(--voice-caption-bottom);
+  width: min(370px, calc(100vw - 24px)); max-width:none;
+  max-height:calc(100dvh - var(--voice-caption-bottom) - 18px);
+  overscroll-behavior: contain;
+  padding: 14px 20px;
+}
+[data-game-voice="true"] .game-voice-panel .popover-heading {align-items:center;margin-bottom:8px}
+[data-game-voice="true"] .game-voice-panel .popover-heading button {width:42px; height:42px; margin:0;}
+[data-game-voice="true"] .game-voice-panel h2 {margin:0}
+[data-game-voice="true"] .game-voice-panel .voice-note,
+[data-game-voice="true"] .game-voice-panel .voice-capture-mode,
+[data-game-voice="true"] .game-voice-panel .voice-transcript p,
+[data-game-voice="true"] .game-voice-panel .mic-picker-trigger,
+[data-game-voice="true"] .game-voice-panel .mic-picker-menu button {font-size:14px;line-height:1.4;color:#425640}
+[data-game-voice="true"] .game-voice-panel .mic-picker-menu {position:static;max-height:144px}
+[data-game-voice="true"] .game-voice-panel .mic-picker button {min-height:42px}
+[data-game-voice="true"] .game-voice-panel .voice-capture-mode select {padding:8px; font-size:16px; width:100%; min-width:0;}
+[data-game-voice="true"] .game-voice-panel .voice-transcript {margin-bottom:0;}
+@media (max-width:380px) {
+  [data-game-voice="true"] .game-voice-trigger {font-size:14px; padding-inline:10px}
+}

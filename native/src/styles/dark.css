@@ -1,0 +1,131 @@
+/* Follow this editor's resolved theme. Keep the palette on room controls so
+   drawing colors, embedded widgets and video frames keep their own styling. */
+.present-room[data-theme=dark] {
+  --surface: #222326fa;
+  --edge: #ffffff21;
+  --lift: 0 1px 3px #0003, 0 4px 16px #0002;
+  --room-text: #f0f1ed;
+  --room-muted: #b4bbb2;
+  --room-soft: #303235;
+  --room-hover: #404346;
+  --room-active: #34482f;
+  --room-accent: #d1f492;
+
+  :is(.topbar, .bottom-area, .popover, .view-controls, .activity-menu,
+      .access-panel, .canvas-navigation, .media-settings, .scene-strip) {
+    color-scheme: dark;
+    --ink: var(--room-text);
+    --muted: var(--room-muted);
+    --line: var(--edge);
+    color: var(--room-text);
+  }
+  :is(.invite, .activity-switcher button, .canvas-navigation, .tool-rail, .canvas-styles,
+      .tool-style-popover, .canvas-menu[open], .popover, .access-panel, .activity-menu, .viewer-banner,
+      .scene-transport, .scene-transport details > div, .scene-strip > p, .mic-picker-menu,
+      .bottom-area .agent-progress, .voice-caption, .view-menu, .view-ribbon, .pin-card,
+      .media-settings-menu, .media-widget > .media-settings > button) {
+    color: var(--room-text);
+    background: var(--surface);
+    border-color: var(--edge);
+    box-shadow: var(--lift);
+  }
+  :is(.room-title, .people-visibility, .person-initial, .canvas-tools-button, .tool-rail button,
+      .style-palette-header, .style-dismiss, .canvas-menu > summary) { color: var(--room-text); }
+  .access-panel .room-templates { --paper: transparent; }
+  .top-divider, .tool-divider { background: var(--edge); }
+  .person {
+    border-color: var(--surface);
+    background: color-mix(in srgb, var(--person-color) 27%, var(--surface));
+  }
+  .person:not(.has-video) .person-name, .people[data-layout=gallery]:has(.has-video) {
+    background: var(--surface);
+    color: var(--room-text);
+  }
+  :is(.invite, .activity-switcher button, .canvas-navigation button, .tool-rail button,
+      .canvas-tools-button, .style-pin):is(:hover, [aria-pressed=true]) {
+    color: var(--room-text);
+    background: var(--room-soft);
+  }
+
+  /* The same device buttons become independent circles in Focus Mode. */
+  .dock-button, .composer input { color: var(--room-text); }
+  .dock-button[data-action=note] { background: var(--surface); }
+  .dock-button:hover, .room-tools .dock-button:active { background: var(--room-hover); }
+  .dock-button[data-action=listen] { background: var(--room-accent); color: #18270c; box-shadow: none; }
+  .dock-button.active, .room-tools .dock-button.active, .dock-button[aria-expanded=true],
+  .dock-button[data-action=listen].active {
+    background: var(--room-active);
+    color: var(--room-accent);
+  }
+  .device-on, .ask-trigger[data-draft]::after { background: var(--room-accent); box-shadow: 0 0 0 2px var(--surface); }
+  .composer input::placeholder { color: var(--room-muted); }
+  .send { background: var(--room-accent); color: #18270c; }
+  .voice-caption, .mic-picker-menu small, .room-templates small, .popover input::placeholder,
+  .access-panel input::placeholder { color: var(--room-muted); }
+  .voice-error, .connections-panel [role=alert] { color: #ffbb9f; }
+
+  /* Pins, presentation controls and camera chrome. */
+  .view-controls, .viewport-pins {
+    color: var(--room-text);
+    --view-border: 1px solid var(--edge);
+    --view-lift: var(--lift);
+  }
+  .media-widget {
+    --media-surface: var(--surface);
+    --media-border: var(--edge);
+    --media-title: var(--room-text);
+  }
+  .media-widget .widget-title-bar { background: var(--surface); }
+  .view-controls i[data-corner] { border-color: var(--room-muted); }
+  .view-controls i[data-corner]::after { background: var(--room-accent); }
+  .view-menu p, .pinned-clock small { color: var(--room-muted); }
+  .pinned-clock[data-running=true] small { color: var(--room-accent); }
+  .pinned-clock progress { background: var(--room-hover); }
+  .pinned-clock progress::-webkit-progress-bar { background: var(--room-hover); }
+  :is(.view-corners button, .view-row button, .view-menu footer button,
+      .view-ribbon button[aria-label^=Zoom]) { background: var(--room-soft); }
+  :is(.view-ribbon .view-join,
+      .view-menu footer button:first-child, .pinned-clock button,
+      .media-widget > .media-settings > button[aria-expanded=true]) {
+    color: var(--room-accent);
+    background: var(--room-active);
+  }
+  :is(.view-controls button, .pinned-clock button,
+      .media-widget .media-settings button):hover { background: var(--room-hover); }
+
+  /* Inputs and secondary actions in the room menus. */
+  :is(.popover, .access-panel, .media-settings-menu) :is(input:not([type=checkbox]), select, textarea) {
+    background: #1a1b1e;
+    border-color: var(--edge);
+    color: var(--room-text);
+  }
+  :is(.popover-label, .popover-heading button, .popover small, .settings-panel label, .settings-note,
+      .connection-detail, .settings-footnote, .connection-section p, .room-library-list p,
+      .activity-eyebrow, .activity-menu small, .voice-modes button, .voice-note, .voice-provider,
+      .voice-transcript .voice-empty, .mic-picker-label, .access-panel p) { color: var(--room-muted); }
+  :is(.library-head h2, .library-head button, .library-filter button, .memory-panel p,
+      .voice-transcript p, .settings-panel .room-history button) { color: var(--room-text); }
+  :is(.library-grid button svg, .add-menu svg, .asset-upload, .room-tools button svg,
+      .connection-section a) { color: var(--room-accent); }
+  :is(.memory-sources, .memory-panel p, .connection-detail, .connection-section,
+      .room-library-list li, .access-panel .room-templates, .connection-tools) { border-color: var(--edge); }
+  :is(.settings-actions button, .settings-connections, .access-panel button, .connection-section button,
+      .room-tools .dock-button, .room-library-list button, .library-grid button, .activity-template-grid button,
+      .activity-existing button, .voice-modes, .voice-panel .voice-feature-request, .app-output) {
+    color: var(--room-text);
+    background: var(--room-soft);
+    border-color: var(--edge);
+  }
+  :is(.library-filter button[aria-pressed=true], .voice-modes button.chosen,
+      .mic-picker-menu button[aria-pressed=true], .connection-primary) {
+    background: var(--room-active);
+    color: var(--room-accent);
+  }
+  :is(.add-menu > button, .add-menu-extra > button, .settings-actions button, .settings-connections,
+      .room-library-list button, .library-grid button, .library-head button, .library-filter button,
+      .mic-picker-menu button, .access-panel button, .activity-template-grid button,
+      .activity-existing button, .connection-section button):hover {
+    background: var(--room-hover);
+    color: var(--room-text);
+  }
+}

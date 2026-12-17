@@ -1,0 +1,72 @@
+@media (max-width: 750px) {
+  .topbar {
+    padding: 0 20px;
+    height: 80px;
+    gap: 15px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand img {
+    width: 25px;
+    height: 25px;
+  }
+  .room-title {
+    width: 130px;
+    font-size: 11px;
+  }
+  .room-status {
+    display: none;
+  }
+  .invite {
+    margin-left: auto;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+  .top-divider {
+    display: none;
+  }
+  .bottom-area {
+    bottom: 23px;
+    gap: 10px;
+  }
+  .canvas-navigation {
+    bottom: 152px;
+    right: 14px;
+  }
+  .canvas-hint {
+    display: none;
+  }
+  .people {
+    right: 20px;
+    top: 90px;
+  }
+  .person.has-video {
+    width: 110px;
+    height: 82px;
+  }
+  .popover {
+    bottom: 153px;
+    max-height: calc(100dvh - 250px);
+  }
+  .screen-tile {
+    right: 20px;
+    top: 203px;
+    width: 230px;
+  }
+  .toast {
+    top: 83px;
+  }
+}
+@media (max-height: 650px) {
+  .topbar {
+    height: 70px;
+  }
+  .bottom-area {
+    bottom: 14px;
+    gap: 8px;
+  }
+  .people {
+    top: 77px;
+  }
+}

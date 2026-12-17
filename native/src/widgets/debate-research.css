@@ -1,0 +1,457 @@
+.brief {
+  --navy: #192c39;
+  --paper: #fbf8f0;
+  --teal: #175754;
+  --line: #20383432;
+  --serif: Georgia, "Times New Roman", serif;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container: brief / size;
+  color: var(--navy);
+  background: var(--paper);
+  overflow: auto;
+  cursor: default;
+  user-select: text;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  font:
+    500 16px / 1.22 "DM Sans",
+    system-ui,
+    sans-serif;
+}
+.brief * {
+  box-sizing: border-box;
+}
+.brief :is(h2, h3, ol, li, p, button) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brief :is(a, button) {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.brief :is(a, button):focus-visible {
+  outline: 3px solid #5098eb;
+  outline-offset: 2px;
+}
+.brief-layout {
+  --gap: clamp(12px, 1.48cqw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr);
+  min-height: 100cqh;
+  font-size: clamp(14px, 1.09cqw, 28px);
+}
+.brief-layout > * {
+  min-width: 0;
+}
+.brief-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1em var(--gap);
+}
+.brief-main h2,
+.brief-pending h2 {
+  font: 500 2.03em / 1.05 var(--serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin: 0.11em 0;
+}
+.brief-line,
+.brief-sources-bar,
+.brief-byline {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+}
+.brief-line {
+  font-size: 0.78em;
+  color: #4a655c;
+}
+.brief-brand,
+.brief-step,
+.brief-status,
+.brief-byline,
+.brief-sources-bar span {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.brief-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--teal);
+  font-size: 1.05em;
+}
+.brief-brand:before {
+  content: "";
+  width: 0.78em;
+  aspect-ratio: 1;
+  display: inline-block;
+  border-radius: 50%;
+  background: #b5e45b;
+  box-shadow: inset 0 0 0 1px #46725060;
+}
+.brief-line button {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 650;
+  padding: 0.16em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 2em;
+  background: transparent;
+  color: var(--navy);
+}
+.brief-line button:hover,
+.brief-line button[aria-pressed="true"] {
+  background: #e8efdf;
+}
+.brief-heading p {
+  font-size: 1.02em;
+  line-height: 1.27;
+  letter-spacing: -0.016em;
+}
+.brief-track {
+  --accent: #843e23;
+  --ink: #502e20;
+  --tint: #f4d0b5;
+  --fade: #f9ebdc;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+  background: linear-gradient(105deg, var(--fade), #fffcf8 90%);
+  border-radius: 0.45em;
+  box-shadow: inset 0 0 0 1px #392b222d;
+  overflow: hidden;
+}
+.brief-track:nth-of-type(even) {
+  --accent: #39519a;
+  --ink: #202e58;
+  --tint: #c9d5fa;
+  --fade: #e8ecfa;
+}
+.brief-track > header {
+  position: relative;
+  isolation: isolate;
+  background: var(--tint);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.7em 0.92em;
+  gap: 0.44em;
+}
+.brief-track h3 {
+  font: 500 1.36em / 1.04 var(--serif);
+  letter-spacing: -0.034em;
+}
+.brief-track header :is(a, small) {
+  font-size: 0.78em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  border-bottom: 1px solid currentColor;
+}
+.brief-track header a:hover {
+  background: #fffc;
+}
+.brief-track header small {
+  border: 0;
+}
+.brief-status {
+  font-size: 0.71em;
+  color: var(--accent);
+}
+.brief-seal {
+  color: var(--accent);
+  opacity: 0.19;
+  z-index: -1;
+  position: absolute;
+  right: -3.3em;
+  bottom: -2.8em;
+  width: 9em;
+  transform: rotate(-15deg);
+}
+.brief-track ol {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0.8em 0.9em 0.72em 1.02em;
+  gap: 0.87em;
+}
+.brief-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--accent);
+  font-size: 0.74em;
+  white-space: nowrap;
+}
+.brief-step svg {
+  flex-shrink: 0;
+}
+.brief-step i {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: currentColor;
+  margin-left: 0.24em;
+  opacity: 0.65;
+}
+.brief-step i:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0.47em;
+  height: 0.47em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.brief-track p {
+  font-size: 0.98em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-top: 0.38em;
+}
+.brief-query {
+  font-size: 0.93em;
+}
+.brief aside {
+  background: var(--navy);
+  color: #fffaf3;
+  padding: 1.05em var(--gap);
+  display: flex;
+  flex-direction: column;
+}
+.brief-sources-bar {
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.brief-sources-bar span {
+  font-size: 0.72em;
+  color: #c7d9de;
+}
+.brief-sources-bar h3 {
+  font: 500 1.55em / 1.1 var(--serif);
+  letter-spacing: -0.025em;
+}
+.brief aside ol {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 0.6em;
+}
+.brief aside li {
+  --link: #c5d7ff;
+  border-top: 1px solid #e8f1f333;
+  display: flex;
+  flex: 1;
+}
+.brief aside li[data-kind="primary"] {
+  --link: #e3f79f;
+}
+.brief aside li > :is(a, span) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 0.7em;
+  padding: 0.56em 0;
+}
+.brief aside a:hover {
+  background: #ffffff0c;
+}
+.brief aside li b,
+.brief aside svg {
+  color: var(--link);
+}
+.brief aside li b {
+  font: 500 1.3em / 1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.brief aside li strong {
+  display: block;
+  margin: 0.15em 0;
+  font-size: 0.96em;
+  line-height: 1.12;
+  font-weight: 600;
+}
+.brief aside a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.brief-byline {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2em;
+  font-size: 0.68em;
+  color: var(--link);
+}
+.brief-byline span + span {
+  font-weight: 500;
+  color: #cad1d9;
+  letter-spacing: 0.02em;
+}
+.brief aside li small {
+  display: block;
+  font-size: 0.76em;
+  color: #c7d9de;
+}
+.brief-pending {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 2.2em;
+  min-height: 100%;
+  padding: 3cqw 5cqw;
+  font-size: clamp(16px, 1.6cqw, 40px);
+}
+.brief-pending .brief-seal {
+  position: static;
+  width: 18cqw;
+  flex-shrink: 0;
+  opacity: 0.94;
+  color: var(--teal);
+}
+.brief-pending .brief-brand {
+  font-size: 0.65em;
+}
+.brief-pending p {
+  font-size: 0.95em;
+}
+.brief[data-phase="error"] .brief-seal {
+  color: #8d4f33;
+}
+.brief[data-phase="error"] .brief-brand:before {
+  background: #f3b298;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief[data-phase="loading"] .brief-seal {
+    animation: brief-rotate 8s linear infinite;
+  }
+}
+@keyframes brief-rotate {
+  to {
+    transform: rotate(345deg);
+  }
+}
+.brief-layout[data-full="true"] .brief-track,
+.brief-layout[data-full="true"] .brief-track ol {
+  grid-template-columns: 1fr;
+}
+.brief-layout[data-full="true"] .brief-step i {
+  display: none;
+}
+.brief-layout[data-full="true"] aside ol {
+  flex: none;
+}
+.brief-layout[data-full="true"] aside li {
+  padding-block: 0.5em;
+}
+@container brief (min-width: 1230px) {
+  .brief-layout[data-full="false"]
+    :is(.brief-heading h2, .brief-heading p, .brief-track h3, .brief-status, .brief-track p, aside strong) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .brief-layout[data-full="false"] .brief-heading h2 {
+    -webkit-line-clamp: 1;
+  }
+  .brief-layout[data-full="false"] .brief-track h3 {
+    -webkit-line-clamp: 3;
+  }
+  .brief-layout[data-full="false"] .brief-track ol {
+    padding-block: 0.58em;
+  }
+  .brief-layout[data-full="false"] .brief-track p {
+    -webkit-line-clamp: 5;
+  }
+  .brief-layout[data-full="false"] .brief-track[data-dense="true"] {
+    font-size: 0.85em;
+  }
+  .brief-layout[data-full="false"] .brief-heading h2[data-dense="true"] {
+    font-size: 1.64em;
+  }
+  .brief-layout[data-full="false"] aside:not(:has(li:nth-child(5))) strong {
+    -webkit-line-clamp: 3;
+  }
+  .brief-layout[data-full="false"] aside li {
+    font-size: 0.94em;
+  }
+  .brief-layout[data-full="false"] aside li a {
+    padding-block: 0.45em;
+    gap: 0.55em;
+  }
+  .brief-layout[data-full="false"] aside:has(li:nth-child(5)) li {
+    font-size: 0.88em;
+  }
+  .brief-layout[data-full="false"] aside:has(li:nth-child(5)) li a {
+    padding-block: 0.26em;
+  }
+  .brief-layout[data-full="false"] aside:has(li:nth-child(6)) li {
+    font-size: 0.75em;
+  }
+}
+@container brief (max-width: 1229px) {
+  .brief-layout {
+    grid-template-columns: 1fr;
+    font-size: clamp(14px, 1.95cqw, 22px);
+  }
+  .brief-main {
+    padding: var(--gap);
+  }
+  .brief aside ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .brief-pending {
+    gap: 1em;
+  }
+}
+@container brief (max-width: 780px) {
+  .brief-track,
+  .brief-track ol,
+  .brief aside ol {
+    grid-template-columns: 1fr;
+  }
+  .brief-step i {
+    display: none;
+  }
+  .brief-line {
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+  .brief-line button {
+    margin-left: 0;
+  }
+  .brief-heading h2 {
+    font-size: 1.6em;
+  }
+  .brief-pending {
+    display: block;
+  }
+  .brief-pending .brief-seal {
+    display: none;
+  }
+}
+.brief-windows {display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-top:.35em}
+.brief-windows>div {flex:1;min-width:15em;display:grid;grid-template-columns:1.7em 5.6em 1fr;align-items:center;font-variant-numeric:tabular-nums;color:#843e23}
+.brief-windows>div:nth-child(even){color:#39519a}
+.brief-windows i{height:.55em;background:#0001;border-radius:.5em;overflow:hidden}
+.brief-windows i span{display:block;height:100%;background:currentColor;border-radius:.5em}
+.brief-windows small{max-width:23em;color:#545950;font-size:.76em;line-height:1.15}

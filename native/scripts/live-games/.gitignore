@@ -1,0 +1,8 @@
+bench/audio/
+bench/runs/
+public/
+data/
+empty.env
+*.log
+node_modules/
+__pycache__/

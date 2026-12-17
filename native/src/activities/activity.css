@@ -1,0 +1,20 @@
+@import './styles/shell-1.css';
+@import './styles/shell-2.css';
+@import './styles/conversation-1.css';
+@import './styles/evidence-1.css';
+@import './styles/meeting-1.css';
+@import './styles/audience-1.css';
+@import './styles/responsive-1.css';
+@import './styles/responsive-2.css';
+@import './styles/contextual-room.css';
+@import './styles/people-deck.css';
+.debate-scorecard { display: grid; gap: 12px; padding: 14px; border: 1px solid #d9dfd3; border-radius: 12px; background: #f7f8f3; color: #293428; }
+.debate-scorecard > header, .debate-scorecard-side label { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.debate-scorecard h2, .debate-scorecard h3, .debate-scorecard p { margin: 0; }
+.debate-scorecard h2 { font-size: 1rem; }
+.debate-scorecard small { color: #556452; }
+.debate-scorecard-sides { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+.debate-scorecard-side { padding: 9px; background: #fff; border: 1px solid #e0e5d9; border-radius: 8px; }
+.debate-scorecard-side input { width: 4.3em; min-width: 0; }
+.debate-scorecard-add { display: flex; gap: 6px; flex-wrap: wrap; }
+.debate-scorecard-add input { min-width: 110px; flex: 1; }

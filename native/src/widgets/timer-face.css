@@ -1,0 +1,235 @@
+.pt {
+  --pt-paper: #fffdfa;
+  --pt-ink: #151c19;
+  --pt-accent: #c25809;
+  --pt-soft: #6e706d;
+  --pt-fill: #193e2c;
+}
+.pt-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px 34px 23px;
+  height: 100%;
+}
+.pt-rail .pt-heading,
+.pt-rail .pt-readout,
+.pt-rail .pt-shift,
+.pt-shift > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  justify-content: space-between;
+}
+.pt-rail .pt-heading h2 {
+  font-size: 38px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 460px;
+}
+.pt-strip {
+  width: 692px;
+  height: 56px;
+  position: relative;
+  margin: 79px 0 41px;
+  background: #eeeae1;
+}
+.pt-segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-shadow: inset 1px 0 #fff;
+}
+.pt-segment[data-active="true"] {
+  background: linear-gradient(120deg, #ffc960, #fca02e);
+}
+.pt-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1px;
+  background: #225fbb;
+}
+.pt-stop {
+  height: 53px;
+  position: absolute;
+  left: 0;
+  bottom: 78px;
+  right: 0;
+  border-left: 1px solid #b4b4ae;
+  padding: 0 6px 0 14px;
+}
+.pt-stop h3,
+.pt-stop span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-stop h3 {
+  font-size: 22px;
+}
+.pt-stop span {
+  font-size: 17px;
+  margin-top: 4px;
+  color: var(--pt-soft);
+}
+.pt-segment[data-active="true"] .pt-stop span {
+  color: var(--pt-accent);
+}
+.pt-strip[data-crowded="true"] .pt-stop h3 {
+  font-size: 16px;
+}
+.pt-strip[data-crowded="true"] .pt-stop {
+  padding-left: 4px;
+}
+.pt-person {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.pt-rule {
+  position: absolute;
+  top: 66px;
+  width: 100%;
+  height: 8px;
+  border-top: 1px solid #cacac7;
+  background: repeating-linear-gradient(90deg, #737973 0 1px, transparent 1px 2%);
+}
+.pt-rule span {
+  position: absolute;
+  top: 14px;
+  font-size: 13px;
+  color: var(--pt-soft);
+  transform: translateX(-50%);
+}
+.pt-rule span:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 1px;
+  height: 12px;
+  background: #141915;
+}
+.pt-stamp {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #fff;
+}
+.pt-segment[data-done="true"] .pt-stamp {
+  color: white;
+  text-shadow: none;
+}
+.pt-stamp:has(.pt-wave) {
+  background: #fff9edbf;
+  border-radius: 40px;
+  inset: 11px auto auto 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+}
+.pt-stamp .pt-wave {
+  gap: 2px;
+  transform: scale(0.72);
+}
+.pt-rail button.pt-slider {
+  position: absolute;
+  top: 43px;
+  transform: translateX(-50%);
+  min-height: 37px;
+  width: 20px;
+  padding: 0;
+  border: 2px solid #f3972e;
+  background: white;
+  color: #d66e0e;
+  box-shadow: 0 2px 4px #53330030;
+  touch-action: none;
+  cursor: ew-resize;
+  font-size: 12px;
+}
+.pt-shift {
+  height: 45px;
+  color: var(--pt-soft);
+  font-size: 14px;
+}
+.pt-shift [role="switch"] {
+  border: 0;
+  padding: 0;
+  color: var(--pt-ink);
+}
+.pt-shift [role="switch"] span {
+  width: 45px;
+  height: 24px;
+  border-radius: 90px;
+  background: #b6b4ab;
+  padding: 3px;
+}
+.pt-shift [role="switch"] span:before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 90px;
+  display: block;
+}
+.pt-shift [aria-checked="true"] span {
+  background: #477631;
+}
+.pt-shift [aria-checked="true"] span:before {
+  margin-left: auto;
+}
+.pt-shift .pt-transfer,
+.pt-shift .pt-pass {
+  color: var(--pt-ink);
+}
+.pt-shift strong {
+  color: var(--pt-accent);
+}
+.pt-readout {
+  padding-top: 18px;
+  border-top: 1px solid var(--pt-border);
+}
+.pt-readout .pt-time {
+  font-size: 60px;
+  letter-spacing: -0.05em;
+}
+.pt-whose {
+  padding-left: 16px;
+  border-left: 1px solid var(--pt-border);
+  flex: 1;
+  min-width: 0;
+}
+.pt-whose h3,
+.pt-whose small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-whose h3 {
+  font-size: 25px;
+  margin-top: 4px;
+}
+.pt-whose small {
+  color: var(--pt-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.pt-readout .pt-controls {
+  gap: 6px;
+}
+.pt-readout .pt-controls button {
+  padding-inline: 12px;
+}

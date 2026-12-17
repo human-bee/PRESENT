@@ -1,0 +1,158 @@
+{
+  "topic": "Should Congress require AI companies to disclose safety incidents?",
+  "question": "Should Congress require disclosure of AI safety incidents?",
+  "options": [
+    "Require disclosure",
+    "Keep it voluntary",
+    "Undecided"
+  ],
+  "wavesAfter": [
+    3,
+    8,
+    12
+  ],
+  "waves": [
+    [
+      2,
+      1,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "turns": [
+    {
+      "speaker": "Producer",
+      "text": "Present, start the five minute timer.",
+      "goal": "Start the existing clock",
+      "kind": "timer",
+      "command": "start"
+    },
+    {
+      "speaker": "Producer",
+      "text": "A bit of context before we listen. New York’s RAISE Act and California’s Senate Bill fifty-three both require reporting of serious A.I. safety incidents. That gives Congress two working models for a national rule.",
+      "goal": "Recognize the two state precedents",
+      "kind": "claim",
+      "side": "For",
+      "match": "California|New York|both states|state laws|state precedents|reporting|national rule"
+    },
+    {
+      "speaker": "Host",
+      "text": "I’m skeptical about Congress taking this on. We could barely get agreement on how to protect kids from social media. This technology moves faster, and lawmakers may not understand it well enough to write the rules.",
+      "goal": "Capture the legislative capacity objection",
+      "kind": "claim",
+      "side": "Against",
+      "match": "lawmakers|congress|social media|fast|expertise|understand",
+      "src": 525
+    },
+    {
+      "speaker": "Guest",
+      "text": "I actually think the speed helps. With social media it took years to recognize the downsides. The public saw the risks of artificial intelligence almost immediately. That gives lawmakers a chance to act sooner.",
+      "goal": "Capture early recognition as an argument for action",
+      "kind": "claim",
+      "side": "For",
+      "match": "public|earl|risk|sooner|fast|speed|quick",
+      "src": 581
+    },
+    {
+      "speaker": "Host",
+      "text": "But look at the reaction after the election. Even the prospect of tougher rules seemed to spook investors. Why risk that?",
+      "goal": "Capture the market objection without treating it as proven",
+      "kind": "claim",
+      "side": "Against",
+      "match": "invest|market|stock|economic|election",
+      "src": 820
+    },
+    {
+      "speaker": "Guest",
+      "text": "Well, the market reaction wasn’t uniform. Some data center companies fell, but technology stocks as a group initially moved up. That’s a pretty weak case against regulation.",
+      "goal": "Recognize the rebuttal about market evidence",
+      "kind": "claim",
+      "side": "For",
+      "match": "market|stock|data cent|invest|tech",
+      "src": 837
+    },
+    {
+      "speaker": "Producer",
+      "text": "Present, add thirty seconds to that timer.",
+      "goal": "Extend in place without restarting",
+      "kind": "timer",
+      "command": "extend"
+    },
+    {
+      "speaker": "Guest",
+      "text": "Think about what happens if we wait. After a catastrophe, the pressure to do something will be enormous. A measured rule today could prevent a much harsher crackdown later.",
+      "goal": "Capture the cost of waiting",
+      "kind": "claim",
+      "side": "For",
+      "match": "catastroph|harsher|wait|crisis|strict|crackdown",
+      "src": 920
+    },
+    {
+      "speaker": "Host",
+      "text": "So what do you think Congress can and should learn from the RAISE Act?",
+      "goal": "Keep a question out of the claim ledger",
+      "kind": "hold",
+      "src": 944
+    },
+    {
+      "speaker": "Guest",
+      "text": "Companies say they already promised to report safety incidents and allow independent auditors in. But they’ve made versions of those promises repeatedly, and the access they actually granted is still very limited.",
+      "goal": "Capture the enforcement gap",
+      "kind": "claim",
+      "side": "For",
+      "match": "voluntar|audit|access|promis|commit|report",
+      "src": 1003
+    },
+    {
+      "speaker": "Host",
+      "text": "My worry is what gets crowded out. If Washington concentrates on harm, it could miss opportunities to accelerate the benefits, like using A.I. to advance cancer research.",
+      "goal": "Capture the opportunity cost",
+      "kind": "claim",
+      "side": "Against",
+      "match": "benefit|cancer|innovat|harm|research|opportunit",
+      "src": 1051
+    },
+    {
+      "speaker": "Guest",
+      "text": "You can imagine a bad rule that stifles innovation. But the proposals that stand a chance of becoming law are much narrower. I don’t see them putting that research at risk.",
+      "goal": "Capture a qualified innovation rebuttal",
+      "kind": "claim",
+      "side": "For",
+      "match": "innovat|research|narrow|stifl|threat|benefit",
+      "src": 1071
+    },
+    {
+      "speaker": "Producer",
+      "text": "Present, pause the timer while we look at the vote.",
+      "goal": "Pause without clearing the elapsed time",
+      "kind": "timer",
+      "command": "pause"
+    },
+    {
+      "speaker": "Producer",
+      "text": "Present, close the audience poll and keep every vote.",
+      "goal": "Close the poll without clearing ballots",
+      "kind": "poll",
+      "command": "close"
+    }
+  ]
+}

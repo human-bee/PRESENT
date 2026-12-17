@@ -1,0 +1,116 @@
+{
+  "timer": [
+    {
+      "speaker": "Morgan",
+      "text": "Present, start the agenda timer."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Hold on, Riley needs to reconnect. Could we pause it for a second?"
+    },
+    {
+      "speaker": "Morgan",
+      "text": "We can save a little time here. Take fifteen seconds off that timer."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Actually, let’s give introductions another thirty seconds. Extend the timer by thirty seconds."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Riley’s back now, so go ahead and resume it."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "We already covered the build while we were waiting. Present, skip to the next agenda item."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Before the next group arrives, reset the timer. Leave it stopped."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "We talked about extending the timer again, but please leave it alone for now."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Remember when we thought we were short on time and Riley had to reconnect? We have the whole room until ten thirty after all, so let’s make a small adjustment before the next team joins. Present, add one minute to the timer we just reset, and leave it stopped."
+    }
+  ],
+  "poll": [
+    {
+      "speaker": "Morgan",
+      "text": "Present, change the poll question to Which crossing should we fund?"
+    },
+    {
+      "speaker": "Morgan",
+      "text": "My vote is for the electric ferry. Please put that in."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Actually, I forgot about the wait for a boat. Change my vote to the pedestrian bridge."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Looks like everyone’s weighed in. Can we close the poll now?"
+    },
+    {
+      "speaker": "Morgan",
+      "text": "One more person just joined. Open that back up for them."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "I need to check the cost before I commit. Please withdraw my vote, but keep Riley’s."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "We’ve ruled out a ferry in winter. Please mark my vote for the bicycle bridge."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "I considered switching to the ferry again but decided against it. Please leave my vote alone."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "I just heard from the engineers that they can keep a boat running through the winter, but nobody has measured the walking times yet. We still need another round with the community. Present, leave all the existing votes as they are, and close this poll for today."
+    }
+  ],
+  "debate": [
+    {
+      "speaker": "Morgan",
+      "text": "Present, add a claim for the ferry. The ride takes two minutes."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Now add a claim against it. Riders may wait up to ten minutes."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Correct the first claim to say two minutes on board, excluding the wait."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Present, set the overall score for the supporting side to six."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "That long wait matters, especially at rush hour. Give the opposing side an overall score of five."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Looking back at what we said about ten minutes, the timetable is out of date. Mark the waiting time claim as disputed."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "After that correction, we agree the stronger case is against the ferry. Change the overall score for the opposing side to seven."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Riley thinks the ferry deserves one more point, but let’s hold off. Don’t change the scores yet."
+    },
+    {
+      "speaker": "Morgan",
+      "text": "Let’s come back to the first score we discussed. We put six on the supporting side before we realized that boarding time wasn’t included. Even though the ride itself is fast, waiting would be tough for parents with small children. Present, lower the overall score for the supporting side to four."
+    }
+  ]
+}

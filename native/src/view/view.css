@@ -1,0 +1,340 @@
+.view-controls, .viewport-pins {
+  --view-border: 1px solid #24351a1c;
+  --view-lift: 0 1px 3px #17220c0a, 0 4px 16px #17220c0d;
+  color: #27352a;
+  font: 500 13px/1.35 "DM Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.view-controls { display: contents; }
+.view-controls button, .pinned-clock button {
+  min-height: 32px;
+  border-radius: 10px;
+  padding: 0 9px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.view-controls button:hover { background: #f0f4ec; }
+.view-controls svg { flex-shrink: 0; }
+.present-room .topbar:has(.view-menu, .view-ribbon) { z-index: 48; }
+.view-menu, .view-ribbon {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: var(--view-lift);
+  border-radius: 18px;
+  border: var(--view-border);
+  max-width: calc(100vw - 20px);
+}
+.view-menu {
+  width: 312px;
+  padding: 12px;
+  max-height: calc(100dvh - 86px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 4px 30px #23331d18, 0 1px 4px #17220c0c;
+}
+.view-menu header, .view-row, .view-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.view-menu header { padding-left: 5px; justify-content: space-between; font-size: 15px; }
+.view-menu p { padding: 0 5px; margin: 4px 0; color: #646f60; font-size: 12px; line-height: 1.45; }
+.view-corners { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 6px 0; }
+.view-corners button { justify-content: start; gap: 9px; background: #f6f7f4; min-height: 40px; }
+.view-corners button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.view-corners button:hover { background: #eaf4d8; }
+.view-controls i[data-corner] {
+  width: 19px;
+  height: 15px;
+  border: 1.3px solid #647260;
+  border-radius: 4px;
+  position: relative;
+  flex: none;
+}
+.view-controls i[data-corner]::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: #49672b;
+}
+.view-controls i[data-corner^=top]::after { top: 2px; }
+.view-controls i[data-corner^=bottom]::after { bottom: 2px; }
+.view-controls i[data-corner$=left]::after { left: 2px; }
+.view-controls i[data-corner$=right]::after { right: 2px; }
+.view-row { padding: 5px 0 0 6px; gap: 6px; }
+.view-row span, .view-ribbon span, .view-menu strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.view-row span { flex: 1; }
+.view-row button { font-size: 12px; background: #f5f7f3; padding: 0 8px; }
+.view-menu footer { border-top: var(--view-border); display: grid; gap: 5px; margin-top: 12px; padding-top: 12px; }
+.view-menu footer button { background: #edf4e7; min-height: 38px; white-space: normal; overflow-wrap: anywhere; }
+.view-menu footer button:first-child, .pinned-clock button { background: #293e28; color: #fff; }
+.view-menu footer button:first-child:hover, .pinned-clock button:hover { background: #395335; }
+.view-ribbon { padding: 3px; border-radius: 24px; white-space: nowrap; gap: 1px; }
+.view-ribbon > i { width: 7px; height: 7px; border-radius: 50%; background: #719c39; margin: 0 6px 0 10px; flex: none; }
+.view-ribbon span { padding-right: 5px; max-width: 170px; }
+.view-ribbon button { border-radius: 20px; min-width: 32px; padding-inline: 8px; }
+.view-ribbon .view-join { background: #e7f5d5; padding-inline: 13px; display: block; overflow: hidden; text-overflow: ellipsis; }
+.view-ribbon button[aria-label^="Zoom"] { font-size: 18px; background: #f5f7f3; }
+
+.viewport-pins {
+  position: absolute;
+  inset: 0;
+  z-index: var(--tl-layer-canvas-in-front, 250);
+  pointer-events: none;
+}
+.pin-corners { position: absolute; inset: 112px 16px 82px; }
+.pin-stack {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  margin: -3px;
+  scrollbar-width: thin;
+  pointer-events: auto;
+  touch-action: pan-y;
+  border-radius: 16px;
+  cursor: default;
+}
+.pin-stack[data-corner^=top] { top: 0; }
+.pin-stack[data-corner^=bottom] { bottom: 0; }
+.pin-stack[data-corner$=right] { right: 0; align-items: end; }
+.pin-stack[data-corner$=left] { left: 0; }
+.pin-card {
+  position: relative;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: var(--view-lift);
+  flex: none;
+  border-radius: 14px;
+  border: var(--view-border);
+  background: #fff;
+  overflow: hidden;
+  min-width: 40px;
+  max-width: 320px;
+}
+.pin-card[data-free] { position: absolute; width: max-content; }
+.pin-stack:has([data-dragging]) { overflow: visible; z-index: 2; }
+.pin-card[data-dragging] { z-index: 3; cursor: grabbing; box-shadow: 0 6px 24px #0003; }
+.pin-card[data-media] .pin-content { margin: 0; }
+.pin-card[data-media] .media-widget { --media-border: transparent; }
+.pin-card[data-mode=mini] { border-radius: 22px; min-width: 0; display: flex; align-items: center; }
+.pin-stack[data-corner$=left] .pin-card[data-mode=mini] { flex-direction: row-reverse; }
+.pin-restore { touch-action: none; height: 38px; min-width: 38px; padding: 0 12px; }
+.pin-actions, .widget-pin {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 5;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+.pin-card:is(:hover, :focus-within) > .pin-actions, .pin-host:is(:hover, :focus-within) > .widget-pin,
+.widget-pin[data-touch-selected] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.pin-card[data-mode=mini] .pin-actions { position: static; width: 0; overflow: hidden; }
+.pin-card[data-mode=mini]:is(:hover, :focus-within) .pin-actions { width: auto; padding-left: 3px; }
+.pin-handle, .pin-minimize {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface, #fff);
+  color: var(--room-text, #293b30);
+  box-shadow: 0 1px 6px #10190f26, inset 0 0 0 1px var(--edge);
+}
+.pin-handle { cursor: grab; touch-action: none; }
+.pin-handle:active { cursor: grabbing; }
+/* A viewport pin is fitted to its card independently of the editor camera. */
+.pin-host { --widget-zoom: var(--pin-scale, var(--tl-zoom, 1)); }
+.pin-host > .widget-pin {
+  transform: scale(calc(1 / var(--widget-zoom)));
+  transform-origin: top left;
+  top: calc(8px / var(--widget-zoom));
+  left: calc(8px / var(--widget-zoom));
+}
+.pin-host:not(.media-widget) > .widget-pin {
+  width: 28px; height: 28px; left: auto; right: calc(5px / var(--widget-zoom));
+  top: calc(3px / var(--widget-zoom)); transform-origin: top right;
+}
+.widget-pin svg { transform: rotate(35deg); }
+.pin-actions .pin-handle svg { fill: currentColor; }
+.pin-handle:hover, .pin-minimize:hover { background: var(--room-active, #e8f3cf); color: var(--room-accent, #293b30); }
+.pin-card:has(.pinned-clock) .pin-actions { left: auto; right: 5px; top: 5px; flex-direction: column; }
+.pin-card:has(.pinned-clock) .pin-actions button { width: 28px; height: 28px; }
+.pin-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px 10px 10px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  border-radius: 14px;
+  background: var(--surface);
+  border: var(--view-border);
+  box-shadow: var(--view-lift);
+  cursor: default;
+}
+.pin-options .view-corners { border-bottom: var(--view-border); margin-bottom: 6px; }
+.pin-drag-hint, .pin-placement > div {
+  position: absolute;
+  z-index: 1000;
+  white-space: nowrap;
+  background: #212621ed;
+  color: #f9fbf6;
+  font: 500 13px/1.3 "DM Sans", system-ui, sans-serif;
+  padding: 8px 13px;
+  border-radius: 24px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.pin-placement { position: absolute; inset: 0; pointer-events: auto; cursor: crosshair; touch-action: none; z-index: 4; }
+.pin-placement > div { top: 18%; left: 50%; }
+.pin-placement button { color: #d1f492; pointer-events: auto; margin-left: 10px; padding: 4px; }
+@media (hover: none) {
+  .pin-actions { opacity: 1; pointer-events: auto; }
+  .pin-card[data-mode=mini] .pin-actions { width: auto; padding-left: 3px; }
+  .pin-handle, .pin-minimize { width: 34px; height: 34px; }
+}
+.pin-card[data-mode=mini] [role=timer] { font-variant-numeric: tabular-nums; font-size: 14px; }
+.pin-card .widget-title-bar, .pin-card .classic-box-title { cursor: default !important; }
+.pin-content { position: relative; margin: 6px 8px 9px; }
+.pin-content .tl-shape { pointer-events: none; }
+.pin-card > p { font-size: 12px; margin: 8px; }
+.pinned-clock {
+  width: 245px;
+  max-width: 100%;
+  padding: 12px 40px 12px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 6px;
+  align-items: center;
+}
+.pinned-clock [role=timer] { font: 550 36px/1.1 "DM Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -1.4px; }
+.pinned-clock small { display: block; color: #656e64; margin-top: 3px; font-size: 11px; }
+.pinned-clock[data-running=true] small { color: #486a23; }
+.pinned-clock[data-running=true] small::before { content: ''; display: inline-block; width: 6px; height: 6px; background: #80a749; border-radius: 50%; margin: 0 5px 1px 0; }
+.pinned-clock button { border-radius: 22px; padding: 0 13px; }
+.pinned-clock progress { grid-column: 1/-1; appearance: none; width: 100%; min-width: 0; height: 4px; border: 0; border-radius: 4px; overflow: hidden; background: #e9eee4; }
+.pinned-clock progress::-webkit-progress-bar { background: #e9eee4; }
+.pinned-clock progress::-webkit-progress-value { background: #9cbd69; }
+.pinned-clock progress::-moz-progress-bar { background: #9cbd69; }
+@media (max-width: 1151px) {
+  .pin-corners { bottom: 158px; }
+}
+@media (max-width: 990px) {
+  .present-room:not([data-compact]) .pin-corners { top: 165px; bottom: 184px; }
+  .present-room:not([data-compact]) :is(.view-menu, .view-ribbon) { top: 115px; max-height: calc(100dvh - 126px); }
+}
+.present-room[data-compact] {
+  .pin-corners { inset: 105px 10px calc(var(--dock-bottom) + 68px); }
+  .view-ribbon button { min-height: 36px; min-width: 36px; }
+  .view-menu button { min-height: 40px; }
+  @media (max-width: 649px) {
+    .view-menu, .view-ribbon { top: 111px; max-height: calc(100dvh - 126px); }
+    .pin-corners { top: 114px; }
+    &:has(.view-ribbon) .pin-corners { top: 164px; }
+    .view-ribbon { font-size: 12px; }
+    .view-ribbon button { padding-inline: 6px; }
+    .view-join { max-width: 65vw; }
+    .pinned-clock { width: 226px; padding-inline: 10px 40px; }
+    .pinned-clock [role=timer] { font-size: 29px; }
+    .pinned-clock button { padding-inline: 9px; }
+  }
+}
+@media (max-height: 500px) {
+  .present-room[data-compact] .pin-corners { top: 68px; }
+}
+.native-canvas[data-canvas-ui=hidden] .pin-corners { bottom: calc(var(--dock-bottom) + 68px); }
+/* Leave room for Ask above the dock, even while closed. A pin should stay
+   still when the field opens or Focus Mode hides the drawing tools. */
+@media (min-height: 500px) {
+  .present-room:has(.ask-room) .pin-corners:has(.pin-stack[data-corner=bottom-right]) {
+    bottom: calc(var(--dock-bottom) + 120px);
+  }
+}
+@media (min-height: 500px) and (max-width: 990px) {
+  .present-room:has(.ask-room) .pin-corners:has(.pin-stack[data-corner=bottom-left]) {
+    bottom: calc(var(--dock-bottom) + 120px);
+  }
+}
+/* Keep the palette clear even when it grows after a deselection. */
+.present-room:not([data-compact]) .native-canvas[data-canvas-ui=full]:has(.tlui-layout__top__right .tlui-style-panel, .tlui-focus-button)
+  .pin-stack[data-corner=top-right] { right: 155px; }
+.pin-card[data-small] .pinned-clock { grid-template-columns: 1fr; gap: 4px; padding: 10px 38px 10px 8px; }
+.pin-card[data-small] .pinned-clock [role=timer] { font-size: 25px; }
+.pin-card[data-small] .pinned-clock small { display: inline; margin-left: 6px; }
+.pin-card[data-small] .pinned-clock button { min-height: 30px; }
+
+/* Size grips sit on the edge facing the canvas and never resize the source. */
+.pin-card .pin-resize {
+  position: absolute; right: 0; bottom: 1px; z-index: 6; display: grid; place-items: center;
+  width: 19px; height: 32px; padding: 0; touch-action: none; background: transparent;
+  cursor: ew-resize; opacity: 0; transition: opacity 120ms;
+}
+.pin-card .pin-resize[data-left] { left: 0; right: auto; }
+.pin-card .pin-resize::after {
+  content: ''; width: 4px; height: 17px; border-radius: 4px;
+  background: var(--room-text, #385237); box-shadow: 0 0 0 1px #ffffff92;
+}
+.pin-card:is(:hover,:focus-within,[data-resizing]) .pin-resize { opacity: .86; }
+.pin-card[data-mode=mini]:not([data-resizing]) .pin-resize { pointer-events: none; opacity: 0; }
+.pin-card[data-mode=mini] .pin-resize:focus-visible { opacity: 1; }
+.pin-card .pinned-clock { container-type: inline-size; }
+.pin-card .pinned-clock [role=timer] { font-size: clamp(22px, 18cqw, 64px); }
+.pin-card[data-small] .pinned-clock { grid-template-columns: minmax(0,1fr); padding: 10px 36px 10px 10px; gap: 5px; }
+.pin-card[data-small] .pinned-clock button { height: 24px; padding: 0 5px; font-size: 11px; }
+.pin-card[data-small] .pinned-clock small { display: none; }
+@media (pointer: coarse) {
+  .pin-card .pin-resize { width: 26px; height: 36px; opacity: .65; }
+}
+
+.device-link { margin: 8px 0 0; padding: 6px; }
+.device-link summary { cursor: pointer; padding-block: 6px; }
+.device-link > div { display: flex; gap: 5px; align-items: center; }
+.device-link button { background: var(--room-active, #eef4ea); color: inherit; margin: 3px 2px; }
+.device-link input:not([type=checkbox]) {
+  color: inherit; background: transparent; border: 1px solid currentColor;
+  font: inherit; font-size: 16px; min-width: 0; width: 116px; border-radius: 9px; padding: 6px;
+}
+.device-link strong { font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+/* Keep the resize hit area clear of the timer's two stacked controls. */
+.present-room .pin-card .pinned-clock { width: 100%; min-height: 102px; }
+.pin-card:has(.pinned-clock) .pin-resize { height: 32px; }
+.device-account { display: grid; gap: 3px; border-top: var(--view-border); padding: 12px 0 2px; }
+.device-account .account-heading { justify-content: space-between; padding-inline: 5px; }
+.device-account .account-heading span { font-size: 11px; color: var(--room-muted, #58684b); }
+.device-account .account-heading span::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: #83ab45; margin-right: 5px; vertical-align: 1px;
+}
+.view-menu .view-option {
+  display: flex; gap: 9px; align-items: center; cursor: pointer; padding: 4px 5px;
+  min-height: 36px; font-weight: 500; color: inherit;
+}
+.view-menu .view-option input[type=checkbox] {
+  appearance: auto; width: 17px; height: 17px; margin: 0; flex: none; cursor: pointer;
+  accent-color: var(--room-accent, #446137);
+}

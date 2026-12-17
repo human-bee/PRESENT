@@ -1,0 +1,93 @@
+/* Keep controls in screen pixels, reducing them only if the visible tile itself is tiny. */
+.media-widget {
+  container-type: size;
+  --tile-button: 32px;
+  --tile-inset: min(8px, calc(5cqw * var(--widget-zoom)), calc(10cqh * var(--widget-zoom)));
+  --tile-size: min(var(--tile-button), calc(40cqw * var(--widget-zoom)), calc(68cqh * var(--widget-zoom)));
+}
+@media (pointer: coarse) { .media-widget { --tile-button: 40px; } }
+.pin-host.media-widget > .widget-pin {
+  top: calc(var(--tile-inset) / var(--widget-zoom));
+  left: calc(var(--tile-inset) / var(--widget-zoom));
+  width: var(--tile-size);
+  height: var(--tile-size);
+}
+.media-widget > .widget-pin svg, .media-widget > .media-settings > button svg {
+  width: min(17px, var(--tile-size) * .65);
+  height: min(17px, var(--tile-size) * .65);
+}
+.media-widget .canvas-media-label, .media-widget .widget-title-bar {
+  width: calc(100% * var(--widget-zoom));
+  transform: scale(calc(1 / var(--widget-zoom)));
+  transform-origin: bottom left;
+}
+.media-widget .canvas-media-label {
+  position: absolute; bottom: 0; left: 0; padding: 18px 10px 8px;
+  display: flex; background: linear-gradient(transparent, #122018cc); pointer-events: none;
+}
+.media-widget .canvas-media-label span {
+  font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.media-widget .widget-title-bar {
+  position: absolute; inset: 0 auto auto 0; z-index: 3;
+  transform-origin: top left;
+  background: #fffef9eb; backdrop-filter: blur(12px);
+  opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s;
+}
+.media-widget:hover .widget-title-bar { opacity: 1; visibility: visible; transition-delay: .7s; }
+.media-widget:focus-within .widget-title-bar { opacity: 1; visibility: visible; transition-delay: 0s; }
+.media-widget .widget-title-bar > span { flex: 1; margin-left: 32px; }
+.media-settings { cursor: default; }
+.media-settings > button { display: grid; place-items: center; padding: 5px; border-radius: 6px; }
+.media-settings-menu {
+  position: fixed; inset: 0 auto auto 0; margin: 0; padding: 8px; pointer-events: auto;
+  width: min(220px, 100vw - 16px); max-height: calc(100dvh - 16px);
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; font: 13px/1.4 "DM Sans", sans-serif;
+  background: #fffef9; color: #28342a; border: 1px solid #dfe5d8;
+  border-radius: 12px; box-shadow: 0 4px 20px #26372230;
+}
+/* Native popovers open before React mounts the device list. */
+.media-settings-menu:empty { visibility: hidden; }
+.media-settings-menu button { display: block; width: 100%; padding: 7px; text-align: left; border-radius: 5px; }
+.media-settings-menu button:hover { background: #edf0e8; }
+.media-settings-menu label { display: block; padding: 5px; font-size: 11px; }
+.media-settings-menu select { display: block; width: 100%; margin-top: 3px; font: inherit; }
+@media (hover: none) { .media-widget:active .widget-title-bar { opacity: 1; visibility: visible; transition-delay: 0s; } }
+
+/* Hit the native shape through the camera surface. Settings stay interactive above it. */
+.media-widget:has([data-media-capability="participant"]) { cursor: grab; }
+.media-widget > fieldset:has([data-media-capability="participant"]) { pointer-events: none; }
+
+.media-widget > .media-settings {
+  position: absolute;
+  top: calc(var(--tile-inset) / var(--widget-zoom));
+  right: calc(var(--tile-inset) / var(--widget-zoom));
+  transform-origin: top right;
+  transform: scale(calc(1 / var(--widget-zoom)));
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.media-widget:is(:hover, :focus-within) > .media-settings,
+.media-widget > .media-settings:has([aria-expanded="true"]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.media-widget > .media-settings > button {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  padding: 0;
+  border-radius: 50%;
+  background: #fffef9ed;
+  color: #293b30;
+  box-shadow: 0 1px 6px #10190f38;
+}
+.media-widget > .media-settings > button:hover,
+.media-widget > .media-settings > button[aria-expanded="true"] { background: #e8f3cf; }
+@media (hover: none) {
+  .media-widget > .media-settings { opacity: 1; pointer-events: auto; }
+}
+.media-settings-menu .mic-picker { margin: 0; }
+.media-settings-menu .mic-picker-trigger { padding: 8px 7px; }
+.media-settings-menu .mic-picker-menu { position: static; max-height: 140px; }
